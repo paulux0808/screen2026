@@ -24,33 +24,33 @@ body.idle{cursor:none}
 b,strong{font-weight:820}
 em,i{font-style:normal}
 #fit{position:absolute;inset:0;overflow:hidden}
-#stage{transform-origin:0 0;display:grid;grid-template-columns:432px 1fr;grid-template-rows:1fr 48px;height:1080px}
+#stage{transform-origin:0 0;display:grid;grid-template-columns:19% 1fr;grid-template-rows:1fr 48px;height:1080px}
 aside{grid-row:1/3;display:flex;flex-direction:column;background:#092b69;color:white}
 .sky{background:linear-gradient(#103eac 8%,#1d62d0 58%,#78bbf6);text-align:center;padding-top:36px;display:flex;flex-direction:column;flex:1}
 .brand,.date,.wx,.wh,.wp,.day-h,.dl,.hd-r,.night,.notices,.nl,h3,.tabs,.status,.ctrl,.bell,.head,.wcol{display:flex;align-items:center}
 .brand,.date,.wx{justify-content:center;gap:13px}
-.brand{font-size:32px;letter-spacing:.035em}
-.brand svg{width:48px}
-.clock{font:700 140px/1.14 Arial,sans-serif;letter-spacing:-.065em;padding-right:10px;margin-top:24px}
+.brand{font-size:27px;letter-spacing:.025em}
+.brand svg{width:40px}
+.clock{font:700 118px/1.14 Arial,sans-serif;letter-spacing:-.065em;padding-right:10px;margin-top:24px}
 .clock .c{font-size:.84em;vertical-align:9%;margin:0 .045em}
-.date{font-size:37px;font-weight:750}
+.date{font-size:32px;font-weight:750}
 .wx{margin:32px 0 8px}
-.wxi{width:74px}
-#wxNow{font:700 52px Arial}
+.wxi{width:58px}
+#wxNow{font:700 46px Arial}
 .sub{text-align:left;font-size:27px}
-.meta{display:flex;gap:14px;font-size:22px;color:#f1f8ff}
+.meta{display:flex;gap:10px;font-size:19px;color:#f1f8ff}
 .land{width:100%;flex:1;display:block}
-.meal{height:462px;padding:12px 34px 30px;display:flex;flex-direction:column}
-.meal h3{border-bottom:2px solid #42609a;padding-bottom:16px;gap:14px}
-.tabs{gap:16px;color:#abc2e9}
+.meal{height:462px;padding:12px 20px 26px;display:flex;flex-direction:column}
+.meal h3{font-size:27px;white-space:nowrap;border-bottom:2px solid #42609a;padding-bottom:16px;gap:14px}
+.tabs{gap:10px;color:#abc2e9}
 .tab{cursor:pointer}
 .tab.on{color:#ffda70}
-.when,.kcal{font-size:23px;color:#dbeaff}
+.when,.kcal{font-size:20px;color:#dbeaff}
 .sp{flex:1}
 .menus{flex:1;display:grid;align-items:center;text-align:center;overflow:hidden}
 .menu,.none{line-height:1.48;overflow-wrap:anywhere;word-break:keep-all}
 .dish{display:block}
-.frame{display:flex;flex-direction:column;gap:22px;padding:26px 32px 0}
+.frame{display:flex;flex-direction:column;gap:16px;padding:22px 28px 0}
 .head{gap:24px}
 #nowPill{font-size:28px;color:var(--blue);white-space:nowrap}
 #nowPill:before,.dot{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:#0a9473;margin-right:11px}
@@ -61,11 +61,11 @@ aside{grid-row:1/3;display:flex;flex-direction:column;background:#092b69;color:w
 .bell.now,.bell.soon{background:var(--blue);color:white}
 .bell.now{background:linear-gradient(to right,#073caf var(--p),#215cda var(--p))}
 .gap{display:none}
-.notices{border-radius:16px;background:#ffdc76;padding:12px 24px;gap:22px;color:#342606;height:108px}
+.notices{border-radius:16px;background:#ffdc76;padding:12px 24px;gap:22px;color:#342606;height:100px}
 .nl{gap:10px;font-size:32px;font-weight:850;padding-right:22px;border-right:2px solid #d2a83e}
 .nl svg,h3 svg{width:36px;height:36px;flex:none}
 #list-notice{display:flex;flex-direction:column;justify-content:flex-start;line-height:1.26;font-weight:750}
-.days,.info,.wb{display:grid;grid-template-columns:1.08fr 1fr;gap:22px}
+.days,.info,.wb{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .days,.wb{flex:1}
 .day,.cell,.wcol{display:flex;flex-direction:column;border-radius:22px;background:white;border:1px solid var(--line);overflow:hidden}
 .day-h,.wh{justify-content:space-between;gap:14px;padding:20px 24px;background:#dbe6f7}
@@ -76,7 +76,7 @@ aside{grid-row:1/3;display:flex;flex-direction:column;background:#092b69;color:w
 .dl em{font-size:21px}
 .night b{font-size:29px}
 .pg{cursor:pointer;font:700 21px Arial;background:#14295320;padding:6px 10px;border-radius:8px;white-space:nowrap}
-.today .pg{background:#ffffff33}
+
 .list{padding:0;list-style:none;flex:1;overflow:hidden;font-size:var(--fs);overflow-wrap:anywhere;word-break:keep-all}
 .ev{display:flex;align-items:baseline;gap:.42em;padding:.44em 18px;font-weight:740;border-bottom:1px solid #dce4ee;line-height:1.32}
 .cb{flex:none;width:3.1em;text-align:center}
@@ -89,7 +89,7 @@ aside{grid-row:1/3;display:flex;flex-direction:column;background:#092b69;color:w
 .tg.now{color:inherit;font-weight:800}
 .ev.past,.empty{color:#687992}
 .empty{display:grid;place-items:center;height:100%;font-size:.8em}
-.info{height:256px}
+.info{height:232px}
 .cell{padding:18px 22px}
 h3{font-size:31px;gap:10px}
 h3 svg,#stuTotal,.dv{color:var(--blue)}
@@ -108,7 +108,7 @@ h3 svg,#stuTotal,.dv{color:var(--blue)}
 .idle .ctrl{display:none}
 button{border:0;background:#d7e3f7;color:var(--ink);font:inherit;cursor:pointer;padding:5px 12px;border-radius:8px}
 button:hover{color:white;background:var(--blue)}
-.overlay,.toast{position:absolute;inset:0 0 48px 432px;display:grid;align-content:center;justify-items:center;gap:24px;background:var(--paper);padding:70px;text-align:center}
+.overlay,.toast{position:absolute;inset:0 0 48px 19%;display:grid;align-content:center;justify-items:center;gap:24px;background:var(--paper);padding:70px;text-align:center}
 .overlay b{font-size:48px}
 .toast{inset:auto 40px 60px auto;background:#081e4b;color:white;padding:20px;border-radius:12px;z-index:2}
 .worship-on .worship{display:flex;flex-direction:column;padding:32px 32px 0;gap:24px}
@@ -126,10 +126,38 @@ button:hover{color:white;background:var(--blue)}
 .nt{flex:none}
 #list-notice:before,#list-notice:after{content:"";margin-block:auto}
 .notices .pg{flex:none;width:106px;text-align:center}
-.next .ev{padding-block:.25em}
+
 .head:has(#bells[hidden]):has(#nowPill[hidden]){display:none}
 .worship-on .land{flex:none;height:230px;margin-top:auto}
 .worship-on .sky{padding-top:180px}
+.days{grid-template-columns:1fr;gap:16px;grid-template-rows:1fr auto}
+.day{flex-direction:row;min-height:0}
+.day-h{flex:0 0 194px;flex-direction:column;justify-content:center;gap:20px;padding:10px 6px}
+.dl,.night{flex-direction:column;gap:0}
+.dl b{font-size:46px}
+.night{gap:7px;flex-direction:row}
+.night i{font-size:20px}
+.night b{font-size:24px}
+.next{background:#f7f9fd}
+.next .day-h{gap:10px}
+.next .dl b{font-size:34px}
+.next .dl span,.next .dl em{font-size:21px}
+.next .dl em{display:none}
+.next .night i{font-size:18px}
+.next .night b{font-size:22px}
+.day .list{display:grid;grid-template-columns:repeat(var(--cols,1),minmax(0,1fr));grid-auto-rows:auto}
+.ev{align-items:center;padding:.19em .38em;line-height:1.24;border:0;box-shadow:inset -1px -1px var(--line)}
+.ev.now{box-shadow:inset 7px 0 var(--blue),inset -1px -1px var(--line)}
+.ev .body{flex:1}
+.day .empty{height:auto;min-height:2em}
+.days.measuring{grid-template-rows:max-content max-content}
+.measuring .list{grid-auto-rows:max-content}
+.day .ev:only-child,.today .ev:nth-child(odd):last-child,
+.next[data-columns="2"] .ev:nth-child(odd):last-child,
+.next[data-columns="3"] .ev:nth-child(3n+1):last-child{grid-column:1/-1}
+.next[data-columns="3"] .ev:nth-child(3n+2):last-child{grid-column:2/-1}
+.day .night{white-space:normal;text-align:center;overflow-wrap:anywhere}
+.night i{flex:none}
 </style>
 </head>
 <body>
@@ -214,17 +242,17 @@ button:hover{color:white;background:var(--blue)}
       <span class="pg" title="다음 공지"></span>
     </section>
     <main class="days">
-      <section class="day today" id="card-today" data-pager>
+      <section class="day today" id="card-today">
         <div class="day-h">
           <div class="dl"><b data-r="label">오늘</b><span data-r="sub"></span><em data-r="tag" hidden></em></div>
-          <div class="hd-r"><div class="night" data-r="night" hidden><i>자습감독</i><b></b></div><span class="pg" title="다음 쪽"></span></div>
+          <div class="hd-r"><div class="night" data-r="night" hidden><i>자습감독</i><b></b></div></div>
         </div>
         <ul class="list" id="list-today"></ul>
       </section>
-      <section class="day next" id="card-next" data-pager>
+      <section class="day next" id="card-next">
         <div class="day-h">
           <div class="dl"><b data-r="label">내일</b><span data-r="sub"></span><em data-r="tag" hidden></em></div>
-          <div class="hd-r"><div class="night" data-r="night" hidden><i>자습감독</i><b></b></div><span class="pg" title="다음 쪽"></span></div>
+          <div class="hd-r"><div class="night" data-r="night" hidden><i>자습감독</i><b></b></div></div>
         </div>
         <ul class="list" id="list-next"></ul>
       </section>
@@ -1014,10 +1042,42 @@ function fitMeal(){
     if(menu.scrollHeight <= $(".menus").clientHeight) break;
   }
 }
+// 실제 줄바꿈을 측정해 두 날짜가 한 화면에 들어가는 최대 글자 크기를 찾는다.
+function fitSchedule(){
+  const days = $(".days"), today = $("#list-today"), next = $("#list-next");
+  if(!days.clientHeight) return;
+  const gap = parseFloat(getComputedStyle(days).rowGap);
+  const available = days.clientHeight - gap - 4;
+  const todayCols = Math.min(2, Math.max(1,today.childElementCount));
+  const options = next.childElementCount > 2 ? [3,2] : [next.childElementCount];
+  days.classList.add("measuring");
+  today.style.setProperty("--cols", todayCols);
+  function measure(size){
+    today.style.setProperty("--fs",size+"px");
+    next.style.setProperty("--fs",Math.min(32,Math.floor(size*.72))+"px");
+    let best = Infinity, columns = 1;
+    for(const count of options){
+      next.style.setProperty("--cols",count);
+      next.parentElement.dataset.columns=count;
+      const height = next.parentElement.offsetHeight;
+      if(height < best){ best=height; columns=count; }
+    }
+    next.style.setProperty("--cols",columns);
+    next.parentElement.dataset.columns=columns;
+    return today.parentElement.offsetHeight + best;
+  }
+  let low=2, high=50;
+  while(low<high){
+    const mid=Math.ceil((low+high)/2);
+    if(measure(mid)<=available) low=mid;
+    else high=mid-1;
+  }
+  measure(low);
+  days.classList.remove("measuring");
+}
 function fitAll(){
   paginate($("#list-notice"),36,27);
-  paginate($("#list-today"),41,31);
-  paginate($("#list-next"),36,29);
+  fitSchedule();
   paginate($("#w-hymn-text"),46,32);
   paginate($("#w-bible-text"),49,32);
   fitMeal();
