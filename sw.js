@@ -5,13 +5,17 @@
   · 글꼴(jsdelivr)은 한 번 받으면 사본을 쓴다(주소에 판 번호가 박혀 있어 바뀌지 않는다).
   · 시트·급식·날씨 요청은 건드리지 않는다.
 */
-const CACHE = "board-shell-v2";
+const CACHE = "board-shell-v3";
 const SHELL = ["./", "./index.html", "./config.js", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png"];
+const SCENES = ["home", "1", "2", "3", "4", "5", "6", "7", "rest", "lunch"]
+  .map(key => "./campus/" + key + ".webp");
 const FONT_HOST = "cdn.jsdelivr.net";
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {}));
-  self.skipWaiting();
+  // 첫 접속에서도 나중 교시의 그림까지 미리 보관한다.
+  e.waitUntil(caches.open(CACHE)
+    .then(cache => cache.addAll([...SHELL, ...SCENES]))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", e => {

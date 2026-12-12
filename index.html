@@ -26,7 +26,7 @@ em,i{font-style:normal}
 #fit{position:absolute;inset:0;overflow:hidden}
 #stage{transform-origin:0 0;display:grid;grid-template-columns:19% 1fr;grid-template-rows:1fr 48px;height:1080px}
 aside{grid-row:1/3;display:flex;flex-direction:column;background:var(--base,#102e52);color:white}
-.sky{background:linear-gradient(var(--top),var(--sky) 49%);text-align:center;padding-top:24px;display:flex;flex-direction:column;flex:1}
+.sky{background:linear-gradient(var(--top),var(--sky) 49%,var(--base));text-align:center;padding-top:24px;display:flex;flex-direction:column;flex:1}
 .brand,.date,.wx,.wh,.wp,.day-h,.dl,.hd-r,.night,.notices,.nl,h3,.tabs,.status,.ctrl,.bell,.head,.wcol{display:flex;align-items:center}
 .brand,.date,.wx{justify-content:center;gap:13px}
 .brand{font-size:27px;letter-spacing:.025em}
@@ -39,8 +39,34 @@ aside{grid-row:1/3;display:flex;flex-direction:column;background:var(--base,#102
 #wxNow{font:700 46px Arial}
 .sub{text-align:left;font-size:27px}
 .meta{display:flex;gap:10px;font-size:19px;color:#f1f8ff}
-.land{width:100%;flex:1;display:block;overflow:hidden;max-height:calc(100vw * .19 * .84 / var(--board-scale,1));margin-top:auto;background:linear-gradient(var(--sky) 55%,var(--base) 96%)}
-#campus text{letter-spacing:0}
+/* 그림과 시간표의 교시 표기를 같은 격자에 겹쳐 표시한다. */
+.land{
+  width:min(100%,390px);aspect-ratio:6/5;flex:none;margin:auto auto 0;
+  display:grid;grid-template:100% / 100%;overflow:hidden;
+  background:var(--base);isolation:isolate;
+}
+.land > *, .land::after{grid-area:1 / 1}
+.land img{width:100%;height:100%;object-fit:cover}
+.land::after{
+  content:"";
+  background:linear-gradient(transparent 77%,var(--base) 100%);
+}
+.land:has(#period-mark:not([hidden]))::after{
+  background:
+    radial-gradient(ellipse 47% 72% at 5% 19%,var(--base),transparent 78%),
+    linear-gradient(transparent 85%,var(--base));
+}
+#period-mark,#art-label{
+  z-index:1;color:white;text-shadow:0 2px 7px #0006;
+  line-height:1;font-size:27px;font-weight:800;
+}
+#period-mark{
+  align-self:start;justify-self:start;margin:3% 0 0 2.5%;
+  width:24%;letter-spacing:.04em;
+}
+#period-digit{display:block;font:900 115px/.90 Arial,sans-serif;letter-spacing:0}
+#art-label{align-self:end;padding:55px 0 12px;background:linear-gradient(transparent,var(--base))}
+#board-aside[data-scene="home"] #art-label{font-size:23px;letter-spacing:.05em}
 .meal{height:418px;padding:12px 20px 26px;display:flex;flex-direction:column}
 .meal h3{font-size:27px;white-space:nowrap;border-bottom:2px solid #ffffff48;padding-bottom:16px;gap:14px}
 .tabs{gap:10px;color:#ffffffbf}
@@ -129,7 +155,6 @@ button:hover{color:white;background:var(--blue)}
 .notices .pg{flex:none;width:106px;text-align:center}
 
 .head:has(#bells[hidden]):has(#nowPill[hidden]){display:none}
-.worship-on .land{flex:none;height:300px;margin-top:auto}
 .worship-on .sky{padding-top:180px}
 .days{grid-template-columns:1fr;gap:16px;grid-template-rows:1fr auto}
 .day{flex-direction:row;min-height:0}
@@ -205,671 +230,20 @@ button:hover{color:white;background:var(--blue)}
       <b class="now" id="wxNow"></b>
       <div class="sub"><b id="wxCond"></b><div class="meta"><span id="wxRange"></span><span class="pop" id="wxPop"></span></div></div>
     </div>
-<svg class="land" id="campus" viewBox="0 0 400 336" preserveAspectRatio="xMidYMax meet" role="img" aria-label="보성여고 교정" stroke-linejoin="round" stroke-linecap="round">
-  <defs>
-    <!-- 빛, 하늘, 구름 -->
-    <linearGradient id="atmosphere" x2="0" y2="1">
-      <stop stop-color="var(--sky)"/><stop offset=".52" stop-color="var(--horizon)"/>
-      <stop offset="1" stop-color="var(--shade)"/>
-    </linearGradient>
-    <linearGradient id="topFade" x2="0" y2="1">
-      <stop stop-color="var(--sky)"/><stop offset="1" stop-color="var(--sky)" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="seam" x2="0" y2="1">
-      <stop stop-color="var(--base)" stop-opacity="0"/><stop offset="1" stop-color="var(--base)"/>
-    </linearGradient>
-    <linearGradient id="cloudLight" x2=".2" y2="1">
-      <stop stop-color="#fff9de"/><stop offset=".58" stop-color="#ffe7ce"/>
-      <stop offset="1" stop-color="#f7f4ea" stop-opacity=".26"/>
-    </linearGradient>
-    <radialGradient id="sunlight">
-      <stop stop-color="#fff9b9" stop-opacity=".93"/><stop offset=".48" stop-color="#ffe88e" stop-opacity=".5"/>
-      <stop offset="1" stop-color="#ffbc7e" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="sunDisk" x2=".1" y2="1">
-      <stop stop-color="#fffce3"/><stop offset=".66" stop-color="#ffeb9e"/><stop offset="1" stop-color="#ffc585"/>
-    </linearGradient>
-    <linearGradient id="gold" x2=".35" y2="1">
-      <stop stop-color="#fff9c2"/><stop offset=".4" stop-color="#ffdc77"/><stop offset=".85" stop-color="#e6933e"/><stop offset="1" stop-color="#9b533b"/>
-    </linearGradient>
-    <g id="sunrise">
-      <circle r="155" fill="url(#sunlight)"/>
-      <circle r="67" fill="none" stroke="#fff1ad" stroke-width=".85" opacity=".52"/>
-      <circle r="59" fill="url(#sunDisk)"/>
-    </g>
-    <path id="glint" d="M0-12C1-3 2-2 9 0 2 1 1 4 0 12-1 4-2 1-9 0-2-2-1-3 0-12" fill="#fff5b4"/>
-    <g id="cloudBank">
-      <path fill="url(#cloudLight)" d="M-6 29Q4 21 21 22Q25 9 45 14Q51-4 67-6Q73-22 95-19Q118-21 124-2Q139-5 147 11Q164 8 168 19L193 20 205 23Q173 23 161 27L220 31H-8Z"/>
-      <path fill="#fffef0" d="M21 22Q25 9 45 14Q51-4 67-6Q73-22 95-19Q118-21 124-2Q141-6 147 11Q136 0 122 3Q105-18 86-14Q71-12 71-2Q54-3 48 18Q27 13 21 22Z"/>
-      <path fill="#996e95" opacity=".18" d="M33 28Q68 26 74 17Q84 20 95 12Q103 8 112 16Q139 12 151 23L130 23 133 26H110L128 28Z"/>
-    </g>
-    <g id="highClouds" fill="#fff9df">
-      <path d="M-5 85Q42 83 88 89L3 88Zm292-18q53-10 115-12v4Zm-46 16q28-6 108-12l-42 7Z" opacity=".4"/>
-      <use href="#cloudBank" transform="translate(244 91) scale(.98 .86)" opacity=".9"/>
-      <use href="#cloudBank" transform="translate(-56 129) scale(.93 .52)" opacity=".8"/>
-      <path d="M-3 152q68-10 161-5l-23 4zm248-13q102-7 161-7v4Z" opacity=".7"/>
-    </g>
-    <path id="swift" d="M-16-5Q-3-3 1 3Q6-5 18-6Q6-2 2 7L-2 6Q-5 0-16-5" fill="var(--shade)"/>
-    <g id="ridges">
-      <path fill="var(--shade)" opacity=".32" d="M-4 164L22 156 42 148 61 151 98 136 131 149 172 162 225 146 254 144 282 121 305 119 316 112 335 121 367 99 400 103V251H-4Z"/>
-      <path fill="var(--shade)" opacity=".62" d="M-4 141Q20 140 42 157T104 170L125 166 148 169 193 189Q266 173 292 161T345 151L380 130 403 127V260H-4Z"/>
-      <path fill="var(--base)" opacity=".5" d="M-5 190L58 183 97 201Q139 217 175 205L225 193 248 189Q278 199 311 176T405 159V301H-5Z"/>
-    </g>
-    <!-- 남산 전망대와 안테나 -->
-    <g id="seoulTower">
-      <path d="M-5 117-2 51H3L7 117Z" fill="#f6f1d9"/><path d="M1 117V52H3L7 117Z" fill="#748699"/>
-      <path d="M-11 40H12L9 55-7 55Z" fill="#fff2d3"/>
-      <path d="M-11 43H12L10 48H-9Z" fill="#315372"/>
-      <path d="M-6 44v4m4-4v4m5-4v4m4-4v4" stroke="#cfe0e5" stroke-width=".8"/>
-      <path d="M-11 50H11L6 55H-6Z" fill="#72879c"/>
-      <path d="M-9 38L-6 33H6L10 38ZM-4 31V27H4V31" fill="#fffaf0"/>
-      <path d="M0 34V-7" stroke="#fff2d8" stroke-width="2.3"/>
-      <path d="M0 33V0" stroke="#bf4949" stroke-width="2.6" stroke-dasharray="5 4"/>
-      <path d="M-3 32V19M3 32V18" stroke="#fefbe3" stroke-width=".8"/>
-      <circle cy="-7" r="1.8" fill="#ff755f"/>
-    </g>
-    <!-- 교정 사진에서 본 중앙 출입구와 양쪽 건물의 서로 다른 소실점 -->
-    <linearGradient id="schoolGlass" x2=".34" y2="1">
-      <stop stop-color="#1f3f60"/><stop offset=".4" stop-color="#527a93"/><stop offset="1" stop-color="#b4d0d1"/>
-    </linearGradient>
-    <linearGradient id="blueRoof" x2=".02" y2="1">
-      <stop stop-color="#50dae1"/><stop offset=".65" stop-color="#1697bf"/><stop offset="1" stop-color="#166791"/>
-    </linearGradient>
-    <pattern id="roofSeams" width="6" height="11" patternUnits="userSpaceOnUse" patternTransform="skewX(22)">
-      <path d="M1 0V11" stroke="#18648c" opacity=".55"/><path d="M2.5 0V11" stroke="#a7eddd" opacity=".65"/>
-    </pattern>
-    <pattern id="westWindows" width="46" height="34" patternUnits="userSpaceOnUse">
-      <path fill="#fff8e8" d="M0 0h46v34H0Z"/>
-      <path fill="#d8ccb9" d="M1 0H46V5H1Zm2 2v32h5V6l11 1V4"/>
-      <path fill="url(#schoolGlass)" d="M9 7H43V25H9Z"/>
-      <path d="M12 23 25 10h7L19 23Zm21-4 9-9v5l-10 9Z" fill="#eff3da" opacity=".25"/>
-      <path stroke="#fffef6" stroke-width="1.5" d="M19 7v18M31 7v18M9 12h34M7 26h37"/>
-      <path stroke="#927d70" opacity=".8" d="M8 26h36"/>
-      <path fill="#f0ebda" d="M0 0H4V34H0Z"/>
-    </pattern>
-    <pattern id="eastWindows" width="78" height="27" patternUnits="userSpaceOnUse">
-      <path fill="#a6c4d0" d="M0 0h78v27H0Z"/>
-      <path fill="#4e6b86" d="M1 0H78V4H1ZM5 0H9V27H5Z"/>
-      <path fill="url(#schoolGlass)" stroke="#f4f6ed" stroke-width="2" d="M14 7h25v13H14Zm31 0h25v13H45Z"/>
-      <path stroke="#fff7e2" d="M14 11h25m6 0h25M21 7v13m9-13v13M53 7v13m9-13v13"/>
-      <path stroke="#e1ecee" stroke-width="2" d="M0 2h78M3 0v27"/>
-    </pattern>
-    <g id="topiary">
-      <path d="M0 24 0 4M0 17-8 9m8 6 8-7" fill="none" stroke="#564238" stroke-width="2.8"/>
-      <path d="M-17 6Q-20-5-12-8Q-12-16-2-15Q7-19 12-10Q20-7 17 3Q21 13 4 12Q-16 15-17 6Z" fill="#123f42"/>
-      <path d="M-15 4Q-20-7-10-9Q-4-19 8-12L14-7 8-4 5-6 3-1-1-3-6 3-10 1Z" fill="#518458"/>
-      <path d="M-13-5Q-11-14-2-13L2-11-7-7Z" fill="#a3bd6d"/>
-    </g>
-    <g id="courtTrees">
-      <use href="#topiary" x="0"/><use href="#topiary" transform="translate(28 1) scale(.91)"/>
-      <use href="#topiary" x="59" y="-2"/><use href="#topiary" transform="translate(89 0) scale(.89)"/>
-      <use href="#topiary" x="119"/>
-    </g>
-    <g id="frontView">
-      <path fill="#263955" d="M0 182V73H740V230H0Z"/>
-      <path d="M337 68 365 54 410 58V77L462 84V209H0V53Z" fill="#f9f1d9"/>
-      <path d="M0 0H368V136H0Z" fill="url(#westWindows)" transform="matrix(1 .08 0 1 0 66)"/>
-      <path fill="#fff6df" d="M0 142 353 160V170L0 152Z"/>
-      <path fill="#365176" opacity=".22" d="M0 58 364 96V111L0 80Z"/>
-      <path fill="url(#blueRoof)" d="M-12 39 334 79Q348 80 360 98L-12 56Z"/>
-      <path d="M-12 39 334 79Q348 80 360 98L-12 56Z" fill="url(#roofSeams)"/>
-      <path d="M-2 57 357 98" stroke="#fff" stroke-width="5"/>
-      <path d="M39 45l-2-10m82 19-1-9m70 18v-9m58 16v-8m46 14v-9" stroke="#fffae1" stroke-width="4"/>
-      <path d="M409 91h51v102h-51Z" fill="url(#westWindows)"/>
-      <path d="M357 57 409 60V199H357Z" fill="#fffcf1"/>
-      <path d="M337 70 357 57V99L352 94Z" fill="#a7b6b9"/>
-      <path d="M358 59 411 61M358 124H409M356 163H411" stroke="#e1d4bd" stroke-width="3"/>
-      <path d="M368 69h30v10h-30Zm0 33h30v10h-30Zm0 49h30v12h-30Z" fill="url(#schoolGlass)"/>
-      <path d="M379 68v12m8-12v12m-8 21v12m8-12v12m-8 37v13m8-13v13" stroke="#f7eee0" stroke-width="2"/>
-      <circle cx="383" cy="91" r="7.4" fill="#254c8c"/>
-      <circle cx="383" cy="91" r="5.6" fill="none" stroke="#fff"/>
-      <path d="M380 89h6l-3 5Z" fill="#ffeed6"/>
-      <text x="383" y="120" text-anchor="middle" font-weight="900" font-size="7.2" fill="#2b3444">보성여자고등학교</text>
-      <path d="M351 183h67v18h-67Z" fill="#27334a"/>
-      <path d="M346 177h80l-5 7h-69Z" fill="#9b8978"/>
-      <path d="M348 177h77m-68 6v18m55-18v18" stroke="#fff2ce" stroke-width="5"/>
-      <path d="M367 186v14m13-14v14m10-14v14m10-14v14" stroke="#b0aa99" stroke-width="2"/>
-      <g transform="matrix(1 -.036 0 1 479 51)">
-        <path d="M0 153V21Q0 0 24 0H280V165Z" fill="url(#eastWindows)"/>
-        <path d="M0 153V21Q0 0 24 0H53V154Z" fill="#6693a8" opacity=".42"/>
-        <path d="M0 24Q-3 1 22 0H267M50 0V149m79-150v155m78-156v159" stroke="#d4e8ed" stroke-width="6" fill="none"/>
-        <path d="M55 0V146m79-147v154m79-155v158" stroke="#3b536b" stroke-width="2" fill="none"/>
-      </g>
-      <path d="M0 204H740V315H0Z" fill="#f1d4a4"/>
-      <path d="M0 210H740V237L402 219 0 225Z" fill="#b7a592"/>
-      <path d="M0 213H740M0 218H740" stroke="#91816f" stroke-width="1.5"/>
-      <path d="M355 201H415L439 224H334Z" fill="#f8ead4"/>
-      <path d="M353 205h66m-72 5h76m-80 5h85m-90 5h95" stroke="#bfa68e" stroke-width="2"/>
-      <path d="M0 205H338m84-1h318" stroke="#2d5b42" stroke-width="11"/>
-      <use href="#courtTrees" x="6" y="184"/><use href="#courtTrees" x="154" y="186"/>
-      <use href="#topiary" x="302" y="184"/><use href="#topiary" x="333" y="185"/>
-      <use href="#courtTrees" x="442" y="185"/><use href="#courtTrees" x="591" y="187"/>
-      <path d="M536 186h201v4H536z" fill="#8db3bd"/>
-      <path d="M530 187 548 177H748L727 187Z" fill="#f9f7df"/>
-      <path d="M540 188v22m45-22v23m45-23v25m45-25v27m45-27v28" stroke="#475166" stroke-width="3"/>
-      <path d="M33 201h38m84 0h37m57 0h44" stroke="#dba250" stroke-width="5"/>
-      <path d="M0 218 130 218 326 244 70 236ZM528 217 740 221V251Z" fill="#6b6280" opacity=".29"/>
-      <path fill="#3578b6" d="M0 266 740 258V400H0Z"/>
-      <path fill="#234b86" d="M0 266H182L132 400H0ZM412 262H550L740 364V400H625Z"/>
-      <path d="M0 267 740 259M176 265 133 398m87-132 25 132m183-134 213 127" fill="none" stroke="#ffcf66" stroke-width="3"/>
-      <path d="M35 265 0 285m118-21 138 20 14 44-270 17m0-48 740-12M543 262l197 83" fill="none" stroke="#ecf5ff" stroke-width="2.4"/>
-      <ellipse cx="611" cy="303" rx="99" ry="26" stroke="#fff4c7" stroke-width="3" fill="none" transform="rotate(6 611 303)"/>
-      <ellipse cx="611" cy="303" rx="84" ry="20" stroke="#fff4c7" stroke-width="1.4" fill="none" transform="rotate(6 611 303)"/>
-    </g>
-    <!-- 잎맥, 라일락 꽃송이와 솔가지 -->
-    <linearGradient id="leafWash" x2=".7" y2="1">
-      <stop stop-color="#d2df76"/><stop offset=".45" stop-color="#6cba74"/><stop offset="1" stop-color="#167567"/>
-    </linearGradient>
-    <g id="leaf">
-      <path d="M0 0Q-31-2-41-33Q-7-41 0 0Z" fill="url(#leafWash)"/>
-      <path d="M-41-33Q-30-8 0 0Q-23-22-41-33Z" fill="#07584f" opacity=".5"/>
-      <path d="M0 0-34-28m9 7-1-8m8 15-14-3m21 9-1-12" fill="none" stroke="#f3f2a0" stroke-width=".85" opacity=".65"/>
-    </g>
-    <g id="petal">
-      <path d="M0 1Q-11-7-6-12Q-3-15 0-12Q7-16 7-9Q6-3 0 1" fill="currentColor"/>
-      <path d="M0 0Q-5-7-3-10L0-7 4-11Z" fill="#fff" opacity=".38"/>
-    </g>
-    <g id="floret">
-      <use href="#petal"/><use href="#petal" transform="rotate(91)"/>
-      <use href="#petal" transform="rotate(175)"/><use href="#petal" transform="rotate(267)"/>
-      <circle r="3" fill="#9657b5"/><circle r="1.9" fill="#ffed99"/>
-    </g>
-    <g id="lilacSpray">
-      <path d="M0 126Q15 51 0 0" fill="none" stroke="#456139" stroke-width="4"/>
-      <use href="#leaf" transform="translate(3 105) scale(1.48 1.1)"/>
-      <use href="#leaf" transform="translate(4 112) scale(-1.58 1.3)"/>
-      <path d="M-3 1Q-53 46-25 72Q4 96 34 76Q46 42 7 1Z" fill="#8e5cb5"/>
-      <g color="#b48bec">
-        <use href="#floret" transform="translate(-20 55) rotate(30) scale(1.2)"/><use href="#floret" transform="translate(28 54) rotate(50)"/>
-        <use href="#floret" transform="translate(-4 74) rotate(12)"/><use href="#floret" transform="translate(13 75) rotate(74) scale(.8)"/>
-        <use href="#floret" transform="translate(19 32) rotate(69)"/><use href="#floret" transform="translate(-10 20) rotate(28)"/>
-      </g>
-      <g color="#e6b9ff">
-        <use href="#floret" transform="translate(1 6) rotate(-10) scale(.73)"/><use href="#floret" transform="translate(-18 37) rotate(-19)"/>
-        <use href="#floret" transform="translate(10 18) rotate(19) scale(.91)"/><use href="#floret" transform="translate(9 51) rotate(30)"/>
-        <use href="#floret" transform="translate(-22 68) rotate(5)"/><use href="#floret" transform="translate(28 66) rotate(22) scale(.9)"/>
-      </g>
-      <g color="#fff0ff">
-        <use href="#floret" transform="translate(0 30) rotate(26) scale(.9)"/><use href="#floret" transform="translate(-9 49) rotate(76)"/>
-        <use href="#floret" transform="translate(21 44) rotate(-5) scale(.7)"/><use href="#floret" transform="translate(6 64) rotate(67) scale(.76)"/>
-      </g>
-    </g>
-    <g id="pineBough">
-      <path d="M-79 6Q-93-10-68-15Q-75-22-51-23Q-51-42-24-32Q-6-53 14-35Q39-40 48-24Q77-28 70-11Q94-4 72 5L43 7 29 1 13 9-18 3-39 13Z" fill="#0a4846"/>
-      <path d="M-81-6Q-78-15-64-13Q-64-25-47-21Q-43-38-21-29Q-1-47 17-31Q41-34 45-20Q69-24 65-14L50-7 21-16 29-11 3-3-25-13-48-4-56-10Z" fill="#23785a"/>
-      <path d="M-60-18Q-50-18-45-24Q-42-36-20-31Q2-48 17-31Q32-34 44-23L26-27 8-23-3-28-16-22-25-25-44-17Z" fill="#91b75c"/>
-      <path d="M-70-3l15-7m-7 11 17-8m9-8 14-7m4 5 10-4m0 4 12-7m18 6 16 6m-8-7 13 5m7 2 13 6M1 1l13-8m5 7 13-5" stroke="#afcf6a" stroke-width="1.5" opacity=".65"/>
-    </g>
-    <g id="pineTree">
-      <path d="M-47 236C-2 202-42 190-12 161C26 129 53 133 30 83Q18 63 8 23M35 110Q47 76 83 70M7 142Q-14 100-65 116M22 63Q5 51-40 62" fill="none" stroke="#452f35" stroke-width="16"/>
-      <path d="M-50 236C-1 202-49 187-9 153Q32 131 36 119L31 151Q2 172-3 190Q17 225 37 237Z" fill="#512f31"/>
-      <path d="M-42 225Q-17 213-24 191T-6 155M12 145Q52 128 34 96T13 24M36 96Q49 77 80 68M4 138Q-17 104-54 113" fill="none" stroke="#af6945" stroke-width="5"/>
-      <path d="M-30 224Q-8 211-14 182m8-18q6-8 14-10M22 140q15-6 19-21M20 49l-6-22" fill="none" stroke="#f6b15f" stroke-width="2"/>
-      <use href="#pineBough" transform="translate(-57 117) scale(.83)"/>
-      <use href="#pineBough" transform="translate(91 77) scale(.92)"/>
-      <use href="#pineBough" transform="translate(-47 59) scale(.67)"/>
-      <use href="#pineBough" transform="translate(15 31) scale(1.06)"/>
-    </g>
-    <!-- 라일락을 꽂고 녹색 교복을 입은 아기 새 -->
-    <radialGradient id="down" cx=".35" cy=".27" r=".74">
-      <stop stop-color="#fffef6"/><stop offset=".69" stop-color="#fff5d8"/><stop offset=".94" stop-color="#f1d2ad"/><stop offset="1" stop-color="#e0a883"/>
-    </radialGradient>
-    <linearGradient id="feathers" x1=".2" x2=".8" y2="1">
-      <stop stop-color="#a6e7da"/><stop offset=".42" stop-color="#59acac"/><stop offset="1" stop-color="#236579"/>
-    </linearGradient>
-    <linearGradient id="jacket" x2="1" y2=".9">
-      <stop stop-color="#31957f"/><stop offset=".6" stop-color="#146155"/><stop offset="1" stop-color="#083b46"/>
-    </linearGradient>
-    <linearGradient id="iris" x2="0" y2="1">
-      <stop stop-color="#251f33"/><stop offset=".62" stop-color="#432839"/><stop offset="1" stop-color="#a6623b"/>
-    </linearGradient>
-    <radialGradient id="blush">
-      <stop stop-color="#fa917b"/><stop offset="1" stop-color="#ffb195" stop-opacity="0"/>
-    </radialGradient>
-    <g id="eye">
-      <ellipse rx="8.4" ry="11.3" fill="url(#iris)"/>
-      <circle r="3.2" cx="-2.6" cy="-4.7" fill="#fff"/>
-      <circle r="1.45" cx="3" cy="4" fill="#fff5cd"/>
-    </g>
-    <g id="birdFace">
-      <path d="M-70 12C-72-19-55-53-18-58Q-26-69-18-72Q-8-75 2-60Q9-73 19-68Q24-63 16-57C45-52 69-26 69 6Q77 16 71 16Q80 27 66 26C56 49 21 59-9 55Q-64 52-70 12Z" fill="url(#down)" stroke="#633d3d" stroke-width="2.8"/>
-      <path d="M-67-1Q-63-53-11-55L-18-68Q-7-65 1-55Q10-66 18-65L10-55Q56-52 66-8Q57-24 44-20L35-24 36-16Q27-23 20-23Q6-20-2-34Q-17-22-34-31Q-54-30-67-1" fill="url(#feathers)"/>
-      <path d="M-61-18Q-43-54-13-53Q-36-48-44-34Zm59-30Q25-55 43-36Q23-46 14-40Z" fill="#e2fff2" opacity=".6"/>
-      <path d="M-54 30Q-7 64 47 35Q31 53-8 53Q-40 51-54 30Z" fill="#da987c" opacity=".5"/>
-      <use href="#leaf" transform="translate(37 -44) rotate(90) scale(.72)"/>
-      <use href="#leaf" transform="translate(36 -43) rotate(35) scale(.55)"/>
-      <use href="#floret" transform="translate(51 -36) rotate(27) scale(1.1)" color="#b579ce"/>
-      <use href="#floret" transform="translate(32 -49) rotate(-24) scale(1.26)" color="#c397f1"/>
-      <use href="#floret" transform="translate(31 -28) rotate(-20) scale(.84)" color="#f3cdfc"/>
-      <ellipse cx="-51" cy="17" rx="18" ry="12" fill="url(#blush)"/>
-      <ellipse cx="31" cy="19" rx="23" ry="13" fill="url(#blush)"/>
-      <path d="M-57 17l2-4m3 5 2-4m75 6 3-5m3 5 3-4m3 5 3-5" stroke="#ea8a77" stroke-width="1.6"/>
-    </g>
-    <g id="curious">
-      <use href="#eye" transform="translate(-43 0) scale(.88 .94)"/>
-      <use href="#eye" x="18" y="1"/>
-      <path d="M-29 11Q-20 0-7 12Q-16 28-29 11Z" fill="#e77837" stroke="#78392f" stroke-width="1.8"/>
-      <path d="M-29 11Q-21-1-7 12L-19 15Z" fill="#ffbd44"/>
-      <path d="M-24 9l4-2" stroke="#fff2a5" stroke-width="1.8"/>
-    </g>
-    <g id="smiling">
-      <path d="M-51 5Q-44-9-34 3M5 3Q15-10 26 4" fill="none" stroke="#49303b" stroke-width="4.6"/>
-      <path d="M-31 12Q-20 0-6 12Q-9 31-20 30Q-28 28-31 12Z" fill="#9f403a" stroke="#623131" stroke-width="2"/>
-      <path d="M-26 23Q-18 18-12 23Q-19 35-26 23" fill="#ff9a85"/>
-      <path d="M-32 12Q-21-1-5 12L-19 16Z" fill="#ffb43e" stroke="#a8562c" stroke-width="1.5"/>
-    </g>
-    <g id="blazer">
-      <path d="M-48 9Q-73 40-52 72Q-22 92 39 74Q70 46 45 8Q34-12-3-14Q-39-14-48 9Z" fill="url(#jacket)" stroke="#253941" stroke-width="3"/>
-      <path d="M-47 8Q-10 15 26 5L-13 60Z" fill="#fff1d5"/>
-      <path d="M-46 10-29 44-35 39-13 66-9 84M27 11 13 37 21 35-13 66" fill="none" stroke="#8dcbaa" stroke-width="2"/>
-      <path d="M-14 26-35 16Q-45 25-37 39L-13 31 6 40Q16 24 9 15Z" fill="#e3a33d" stroke="#763e31" stroke-width="2"/>
-      <path d="M-36 19-17 26-37 25ZM7 17-10 26 7 24Z" fill="#ffdf75"/>
-      <circle cx="-14" cy="28" r="6.6" fill="url(#gold)" stroke="#a15d32" stroke-width="1.5"/>
-      <circle cx="-10" cy="74" r="3.5" fill="url(#gold)"/>
-      <path d="M17 46h20q1 20-10 22-11-4-10-22Z" fill="#17546b" stroke="#ffd579" stroke-width="2"/>
-      <path d="M27 49v13m-5-8h10" stroke="#ffe39a" stroke-width="2"/>
-    </g>
-    <g id="wing">
-      <path d="M4-5C15-23 42-4 58-44Q68-57 70-40Q80-47 78-34Q88-33 78-18C67 0 26 26 6 12Q-1 7 4-5Z" fill="url(#down)" stroke="#523b3e" stroke-width="2.8"/>
-      <path d="M25 10Q55 1 71-24Q65-19 58-20Q53-13 43-13L45-18 23-8Z" fill="url(#feathers)"/>
-      <path d="M60-26Q67-33 70-40M68-22Q73-24 78-34" stroke="#c68467" stroke-width="2" fill="none"/>
-    </g>
-    <g id="foot">
-      <path d="M4 0Q15 3 11 9Q5 19-6 16L-19 14Q-26 10-18 6Q-25-1-13-1L-5 1Z" fill="url(#gold)" stroke="#7c432e" stroke-width="2"/>
-      <path d="M-18 6l9 2" stroke="#ae5a28" stroke-width="1.5"/>
-    </g>
-    <!-- 종이, 악보와 수업 번호 -->
-    <linearGradient id="pages" x2=".9" y2="0">
-      <stop stop-color="#fff2be"/><stop offset=".25" stop-color="#ffffed"/><stop offset=".46" stop-color="#f7d8a3"/>
-      <stop offset=".5" stop-color="#d69e71"/><stop offset=".6" stop-color="#fff1c5"/><stop offset="1" stop-color="#fffdee"/>
-    </linearGradient>
-    <g id="book">
-      <path d="M-121-28Q-47-31 0 0Q53-29 121-28L132 34Q60 28 12 49Q0 56-12 49Q-55 28-132 34Z" fill="#623239" stroke="#372740" stroke-width="3"/>
-      <path d="M-122 24Q-41 25 0 44Q41 25 122 24" stroke="#f6b957" stroke-width="9" fill="none"/>
-      <path d="M-112-49Q-46-53 0-18Q46-53 112-49L124 23Q58 20 0 42Q-58 20-124 23Z" fill="url(#pages)" stroke="#985335" stroke-width="2"/>
-      <path d="M-118 17Q-45 17-3 38M118 17Q45 17 3 38M-120 12Q-55 12-8 33M120 12Q55 12 8 33M0-17V41" stroke="#ad7549" stroke-width="1.4" fill="none" opacity=".75"/>
-      <path d="M-112-49Q-46-53 0-18Q46-53 112-49" stroke="#fffae0" stroke-width="3" fill="none"/>
-      <path d="M-99-29q44 0 81 19M-96-20q42 0 78 18m-77-8q48 0 76 17M99-29Q55-29 18-10M96-20Q54-20 18-2m77-8Q47-10 19 7" fill="none" stroke="#a36e52" stroke-width="2.4" opacity=".62"/>
-      <path d="M39 12Q53 18 55 54l9-9 8 5Q70 21 56 9Z" fill="#bc4241"/>
-    </g>
-    <linearGradient id="numeral" x2=".25" y2="1">
-      <stop stop-color="#fff"/><stop offset=".54" stop-color="#fffee9"/><stop offset="1" stop-color="#fff1ba"/>
-    </linearGradient>
-    <g id="period-mark">
-      <text id="period-digit" x="88" y="177" fill="url(#numeral)" stroke="var(--base)" stroke-opacity=".26" stroke-width="6" paint-order="stroke" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="196" letter-spacing="0"></text>
-      <text x="142" y="118" fill="#fffbe5" font-size="26" font-weight="850" stroke="var(--base)" stroke-width="3.4" stroke-opacity=".35" paint-order="stroke">교시</text>
-    </g>
-    <g id="number">
-      <use href="#period-mark" y="5" opacity=".38" style="filter:brightness(.48)"/>
-      <use href="#period-mark"/>
-    </g>
-    <g id="hillCampus">
-      <use href="#highClouds" opacity=".48"/>
-      <use href="#ridges"/>
-      <use href="#frontView" transform="translate(-15 172) scale(.59 .5)"/>
-      <path d="M0 187H400V336H0Z" fill="var(--shade)" opacity=".12"/>
-    </g>
-    <g id="smallLeaf">
-      <path d="M0 0Q1-10 16-10 10 2 0 0Z" fill="#ecdb75"/>
-      <path d="M0 0 13-9Q11-2 0 0" fill="#7fbe73"/>
-    </g>
-    <g id="petals">
-      <path d="M0 0Q-12-14 4-13Q12-12 0 0" fill="#ffd4ea"/>
-      <path d="M0 0Q-2-7 4-13Q11-10 0 0" fill="#fff4ee"/>
-    </g>
-  </defs>
-  <path fill="url(#atmosphere)" d="M0 0H400V336H0Z"/>
-  <g data-art="home">
-    <use href="#sunrise" x="288" y="117"/>
-    <use href="#highClouds"/>
-    <use href="#ridges" y="2"/>
-    <path d="M0 144Q73 112 129 130Q181 105 221 131T400 159V191H0Z" fill="#487c86"/>
-    <use href="#seoulTower" transform="translate(166 35) scale(.94)"/>
-    <use href="#swift" transform="translate(85 57) scale(.81) rotate(16)"/>
-    <use href="#swift" transform="translate(114 44) scale(.56) rotate(-18)"/>
-    <use href="#frontView" transform="translate(-2 91) scale(.55)"/>
-    <use href="#lilacSpray" transform="translate(391 240) rotate(29) scale(.91)"/>
-    <use href="#lilacSpray" transform="translate(3 268) rotate(-28) scale(.86)"/>
-    <use href="#petals" transform="translate(331 126) rotate(38) scale(.59)"/>
-    <use href="#petals" transform="translate(72 242) rotate(-79) scale(.7)"/>
-    <use href="#petals" transform="translate(347 257) rotate(66) scale(.74)"/>
-  </g>
-  <g data-art="1" hidden>
-    <use href="#sunrise" x="329" y="115"/>
-    <use href="#hillCampus"/>
-    <use href="#seoulTower" transform="translate(211 94) scale(.96)"/>
-    <use href="#number"/>
-    <use href="#swift" transform="translate(155 61) rotate(20) scale(.61)"/>
-    <use href="#swift" transform="translate(184 51) rotate(-9) scale(.53)"/>
-    <ellipse cx="298" cy="295" rx="79" ry="9" fill="#113056" opacity=".47"/>
-    <g transform="translate(300 149) rotate(8)">
-      <path d="M29 46Q92 21 89 76L83 119Q77 137 44 130Z" fill="#ad4b34" stroke="#633639" stroke-width="3"/>
-      <path d="M53 67Q91 53 90 83L88 108 66 113" fill="#f59442" stroke="#68393a" stroke-width="3"/>
-      <path d="M70 87l18-3M78 88l-1 7" stroke="#ffefac" stroke-width="3"/>
-      <use href="#foot" transform="translate(-35 133) rotate(19) scale(1.3)"/>
-      <use href="#foot" transform="translate(48 117) rotate(-48) scale(1.18)"/>
-      <use href="#wing" transform="translate(-33 70) scale(-1 1) rotate(6)"/>
-      <use href="#blazer" transform="translate(3 51) scale(1.1)"/>
-      <path d="M32 65Q50 87 44 119" stroke="#a94730" stroke-width="12" fill="none"/>
-      <path d="M32 65Q50 87 44 119" stroke="#f8b154" stroke-width="6" fill="none"/>
-      <g transform="rotate(-13) scale(1.09)">
-        <use href="#birdFace"/><use href="#smiling"/>
-      </g>
-      <use href="#wing" transform="translate(52 75) rotate(198) scale(.57 .83)"/>
-    </g>
-    <path d="M160 188l-15-9m31 3-5-14" stroke="#fff5b3" stroke-width="4"/>
-    <use href="#lilacSpray" transform="translate(12 256) rotate(-18) scale(.94)"/>
-    <use href="#smallLeaf" x="117" y="207"/>
-  </g>
-  <g data-art="2" hidden>
-    <use href="#sunrise" x="315" y="113"/>
-    <use href="#highClouds" opacity=".6"/>
-    <use href="#ridges"/>
-    <use href="#frontView" transform="translate(-8 183) scale(.57 .43)" opacity=".69"/>
-    <use href="#number"/>
-    <g transform="translate(273 185) rotate(-18) scale(.82)">
-      <use href="#blazer" y="39"/><use href="#birdFace"/>
-      <path d="M-50-1q8 9 15-1M7-2q12 11 22 2" stroke="#593744" stroke-width="4" fill="none"/>
-      <path d="M-31 11Q-25 0-9 10L-21 18Z" fill="#ffb340" stroke="#834334" stroke-width="2"/>
-    </g>
-    <use href="#lilacSpray" transform="translate(407 41) rotate(7) scale(1.35)"/>
-    <use href="#lilacSpray" transform="translate(383 165) rotate(18) scale(1.53)"/>
-    <use href="#lilacSpray" transform="translate(311 241) rotate(-39) scale(1.35)"/>
-    <use href="#lilacSpray" transform="translate(182 203) rotate(-28) scale(1.29)"/>
-    <use href="#lilacSpray" transform="translate(252 251) rotate(18) scale(1.13)"/>
-    <use href="#lilacSpray" transform="translate(106 264) rotate(25) scale(1.22)"/>
-    <use href="#lilacSpray" transform="translate(12 198) rotate(-33) scale(1.56)"/>
-    <use href="#petals" transform="translate(161 73) rotate(-87)"/>
-    <use href="#petals" transform="translate(197 106) rotate(52) scale(.86)"/>
-    <use href="#petals" transform="translate(238 59) rotate(122) scale(.69)"/>
-    <g transform="translate(247 92) rotate(15)">
-      <path d="M0 0Q-37-23-27-34Q-8-44 0-3Q13-28 25-21Q35-7 8-4Q22 6 14 12Q6 15 0 0Q-20 8-17-5Z" fill="#ffb445" stroke="#953a58" stroke-width="1.8"/>
-      <path d="M-7-8q-20-16-16-19M8-5q9-10 13-11" stroke="#ffed90" stroke-width="4" fill="none"/>
-      <path d="M-2 4Q2-14-4-17M0-9q6-10 9-8" stroke="#633a52" stroke-width="1.8" fill="none"/>
-    </g>
-  </g>
-  <g data-art="3" hidden>
-    <defs>
-      <linearGradient id="labGlass">
-        <stop stop-color="#a3ffff" stop-opacity=".8"/><stop offset=".22" stop-color="#89e7ff" stop-opacity=".22"/>
-        <stop offset=".75" stop-color="#c5fbff" stop-opacity=".48"/><stop offset="1" stop-color="#fff" stop-opacity=".92"/>
-      </linearGradient>
-      <linearGradient id="serum" x2=".4" y2="1">
-        <stop stop-color="#efffb0"/><stop offset=".4" stop-color="#4aeccc"/><stop offset="1" stop-color="#029bc0"/>
-      </linearGradient>
-      <g id="bubble">
-        <circle r="10" fill="url(#labGlass)" stroke="#c7fff5"/>
-        <path d="M-6-4Q-5-7-1-7" stroke="#fff" stroke-width="2" fill="none"/>
-      </g>
-    </defs>
-    <path d="M184 44H410V226H184Z" fill="#183d76" opacity=".45"/>
-    <path d="M193 53H281V111H193ZM290 53H408V111H290ZM193 119H281V220H193ZM290 119H408V220H290Z" fill="#86ceec"/>
-    <path d="M193 92L227 53H255L193 127ZM203 164L295 53H319L209 185ZM348 128L404 61V89L356 143Z" fill="#e7fbff" opacity=".38"/>
-    <path d="M0 223H400V335H0Z" fill="#214c83"/>
-    <path d="M0 229H400V339H0Z" fill="#4476a1"/>
-    <path d="M35 229 0 332M145 229l-15 98m140-98 12 98m85-98 39 92M0 250H400m-400 28h400m-400 35h400" stroke="#91becc" opacity=".54" fill="none"/>
-    <use href="#number"/>
-    <g transform="translate(289 133)">
-      <use href="#blazer" transform="translate(0 35) scale(1.1 .91)"/>
-      <path d="M-26 51Q-67 38-76 98H-9ZM26 46Q77 45 76 96L5 100Z" fill="#e5f6fb" stroke="#315b7d" stroke-width="2.5"/>
-      <path d="M-40 53l-10 20 13-1-6 8 30 17M47 47l10 24-13-2 5 10-42 20" fill="#fff" stroke="#91b7d0" stroke-width="2"/>
-      <g transform="rotate(-12) scale(1.12)">
-        <use href="#birdFace"/><use href="#curious" y="3"/>
-        <g fill="url(#labGlass)" fill-opacity=".35" stroke="#1d435c" stroke-width="4.3">
-          <circle cx="-44" cy="2" r="19.5"/><circle cx="14" cy="3" r="23"/>
-          <path d="M-24 1Q-15-5-9 1M37 0 66-9M-64-1l-6-2" fill="none"/>
-        </g>
-        <path d="M-58-2q2-8 10-10M-1-4Q3-13 12-14" stroke="white" stroke-width="2.8" fill="none"/>
-      </g>
-      <use href="#wing" transform="translate(58 76) scale(-.67 .63) rotate(8)"/>
-    </g>
-    <path d="M165 158l45-27" stroke="#27526b" stroke-width="9"/>
-    <path d="M165 158l45-27" stroke="#e3fffa" stroke-width="5"/>
-    <path d="M175 152l29-17" stroke="#1ca999" stroke-width="3"/>
-    <path d="M195 139l21-13" stroke="#284866" stroke-width="12"/>
-    <path d="M213 140Q241 171 232 184Q213 196 199 162Q190 151 194 146Q187 133 197 135Q201 122 213 140Z" fill="url(#down)" stroke="#694849" stroke-width="2.5"/>
-    <path d="M194 146l9 8m-6-19 10 12" stroke="#cc8d6c" stroke-width="2" fill="none"/>
-    <path d="M165 162Q154 177 165 179Q176 177 165 162Z" fill="#fdf28d" stroke="#24abaf"/>
-    <g stroke="#223c68" stroke-width="2.4">
-      <path fill="#f2a646" d="M0 250h110l18 10v16H0Z"/>
-      <path fill="#fcf2d6" d="M0 255h110l14 8v9H0Z"/>
-      <path fill="#1a938a" d="M-1 230h80l19 8v17H-1Z"/>
-      <path fill="#fcf2d6" d="M-1 235h78l15 6v10H-1Z"/>
-    </g>
-    <ellipse cx="168" cy="279" rx="70" ry="10" fill="#19336c" opacity=".6"/>
-    <circle cx="166" cy="240" r="100" fill="url(#sunlight)" opacity=".36"/>
-    <path d="M151 184v28L118 260Q108 276 133 276H199Q219 276 210 261L179 212V184" fill="url(#labGlass)" stroke="#e6fffd" stroke-width="3"/>
-    <rect x="145" y="180" width="40" height="8" rx="4" fill="url(#labGlass)" stroke="white" stroke-width="2"/>
-    <path d="M139 235Q149 227 164 235T192 236L208 263Q213 272 197 272H131Q117 272 123 261Z" fill="url(#serum)"/>
-    <path d="M140 235Q150 228 164 235T191 236M156 192v19l-28 46" fill="none" stroke="#fff" stroke-width="3.4"/>
-    <use href="#bubble" x="166" y="247"/><use href="#bubble" transform="translate(187 259) scale(.65)"/>
-    <use href="#bubble" transform="translate(162 216) scale(.53)"/><use href="#bubble" transform="translate(203 74) scale(.63)"/>
-    <use href="#bubble" transform="translate(167 77) scale(1.12)"/><use href="#bubble" transform="translate(211 54) scale(.55)"/>
-    <path d="M283 200v61q0 8 8 8h56q8 0 8-8v-61l7-8h-87Z" fill="url(#labGlass)" stroke="#eaffff" stroke-width="3"/>
-    <path d="M287 225q12-4 30 0t34 0v38h-64Z" fill="#ff936f"/>
-    <path d="M286 208h17m-17 10h10m-10 10h17m-17 10h10m-10 10h17" stroke="#fff" stroke-width="2"/>
-    <use href="#glint" x="117" y="210"/><use href="#glint" x="226" y="253"/>
-  </g>
-  <g data-art="4" hidden>
-    <use href="#highClouds" opacity=".74"/>
-    <use href="#ridges"/>
-    <use href="#frontView" transform="translate(-117 171) scale(.74 .46)"/>
-    <path d="M0 269 400 253V337H0Z" fill="#2582c1"/>
-    <path d="M0 297 153 271 400 276V337H0Z" fill="#254e96"/>
-    <path d="M0 297 153 271 400 276M107 336l233-72M0 278l400-18" stroke="#fdd478" stroke-width="2.5" fill="none"/>
-    <ellipse cx="296" cy="293" rx="117" ry="20" fill="none" stroke="#fdfaf2" stroke-width="3"/>
-    <use href="#number"/>
-    <path d="M389 267V110l-35-13" fill="none" stroke="#4d5474" stroke-width="15"/>
-    <path d="M385 267V111L355 98" fill="none" stroke="#dfebee" stroke-width="7"/>
-    <path d="M303 30 389 12V117L303 116Z" fill="#345375" stroke="#324361" stroke-width="4"/>
-    <path d="M298 28 384 10V113L298 112Z" fill="#fff9e3" stroke="#435174" stroke-width="3"/>
-    <path d="M317 98V63L361 57V98Z" fill="#e4eced" stroke="#dc5940" stroke-width="5"/>
-    <path d="M301 100 312 147H348L362 100M313 99l10 48m27-47-14 46m-10-46 14 46m-1-46-20 46m-15-31 53-1m-49 16h44" stroke="#fff" stroke-width="2.2" fill="none"/>
-    <ellipse cx="330" cy="99" rx="34" ry="5" fill="#c2473a" stroke="#ff7541" stroke-width="4"/>
-    <path d="M168 82Q210 23 255 55" stroke="#ffe4a9" stroke-dasharray="6 8" stroke-width="2" fill="none"/>
-    <ellipse cx="204" cy="290" rx="59" ry="7" fill="#0c3677" opacity=".7"/>
-    <g transform="translate(230 171) rotate(-17) scale(-.83 .83)">
-      <use href="#foot" transform="translate(-26 116) rotate(24)"/>
-      <use href="#foot" transform="translate(56 100) rotate(-59)"/>
-      <use href="#blazer" y="44"/>
-      <use href="#wing" transform="translate(-54 51) rotate(-81) scale(1.43 1.52)"/>
-      <use href="#birdFace"/><use href="#curious" y="-6"/>
-      <path d="M-54 29Q-1 55 51 24L59 34Q6 66-54 39Z" fill="#fc633c" stroke="#a03427" stroke-width="2"/>
-      <use href="#wing" transform="translate(25 68) rotate(33)"/>
-    </g>
-    <g transform="translate(246 61) rotate(18)">
-      <radialGradient id="orangeBall" cx=".24" cy=".18" r=".8">
-        <stop stop-color="#ffdc72"/><stop offset=".67" stop-color="#ff8430"/><stop offset="1" stop-color="#c84027"/>
-      </radialGradient>
-      <circle r="37" fill="url(#orangeBall)" stroke="#663531" stroke-width="3"/>
-      <path d="M-37 0Q-3-14 37 0M-3-37Q12-9-1 37M-28-23Q8 0-27 24M27-25Q-4 3 25 26" fill="none" stroke="#663531" stroke-width="3"/>
-      <path d="M-28-13Q-22-27-12-28" fill="none" stroke="#fff49f" stroke-width="3"/>
-    </g>
-    <path d="M131 212l-27 16m46-6-22 20m48 24-6 11" stroke="#fff4af" stroke-width="3"/>
-  </g>
-  <g data-art="5" hidden>
-    <use href="#sunrise" x="278" y="122"/>
-    <use href="#highClouds" opacity=".6"/><use href="#ridges"/>
-    <use href="#frontView" transform="translate(-2 193) scale(.56 .36)" opacity=".78"/>
-    <use href="#number"/>
-    <use href="#pineTree" transform="translate(314 52) scale(1.05)"/>
-    <path d="M414 328Q318 308 243 282T86 274L-9 290V340Z" fill="#0c4442"/>
-    <path d="M412 302Q289 267 242 263T109 267" fill="none" stroke="#533536" stroke-width="19"/>
-    <path d="M410 297Q301 266 242 258T103 266" fill="none" stroke="#ad6d3d" stroke-width="6"/>
-    <use href="#pineBough" transform="translate(70 276) scale(1.02)"/>
-    <g transform="translate(221 180) rotate(8) scale(.63)">
-      <use href="#foot" transform="translate(-18 129) rotate(23)"/><use href="#foot" transform="translate(28 129) rotate(10)"/>
-      <use href="#blazer" y="48"/>
-      <use href="#birdFace"/><use href="#curious"/>
-      <use href="#wing" transform="translate(25 56) rotate(57) scale(.81)"/>
-    </g>
-    <use href="#pineBough" transform="translate(362 300) scale(1.12)"/>
-    <use href="#smallLeaf" transform="translate(146 208) rotate(-43)"/>
-    <use href="#smallLeaf" transform="translate(236 55) rotate(-20)"/>
-    <use href="#glint" x="298" y="131"/>
-  </g>
-  <g data-art="6" hidden>
-    <defs>
-      <g id="organPipe">
-        <rect width="15" height="196" rx="7" fill="url(#gold)"/>
-        <path d="M2 12H13L7 26 2 24Z" fill="#743c4a"/>
-        <path d="M4 30V177" stroke="#ffecac" stroke-width="1.8"/>
-      </g>
-      <g id="melody" fill="#ffed99" stroke="#925635" stroke-width="1.4">
-        <path d="M-15-2V-31L14-39V-9Q14 1 3 1Q-4 1-2-4Q-1-11 9-11V-29L-10-24V-1Q-11 7-20 8Q-28 8-26 2Q-24-3-15-2Z"/>
-      </g>
-      <linearGradient id="chapelPane" x2=".2" y2="1">
-        <stop stop-color="#a880c0"/><stop offset=".44" stop-color="#feb395"/><stop offset="1" stop-color="#ffe5a1"/>
-      </linearGradient>
-    </defs>
-    <path d="M151 276V124Q151 43 265 7Q370 41 370 124V274Z" fill="#693154" opacity=".7"/>
-    <path d="M164 236V125Q164 58 265 21Q358 54 358 125V236Z" fill="url(#chapelPane)" stroke="#e0a374" stroke-width="4"/>
-    <g stroke="#7b3b60" stroke-width="3" fill="none">
-      <circle cx="264" cy="97" r="56"/><circle cx="264" cy="97" r="42"/>
-      <path d="M264 22V215M164 99h193M222 57l81 81m-78 0 80-81m-104 1v151M328 60v155"/>
-      <path d="M264 98q-58-26-7-46 25 20 7 46 25-53 42 0-14 23-42 0-31 32-44 3 12-26 44-3Z" fill="#dd7390"/>
-    </g>
-    <circle cx="264" cy="97" r="117" fill="url(#sunlight)"/>
-    <path d="M264 56V136M235 83h58" stroke="#fff5b5" stroke-width="8"/>
-    <g opacity=".75">
-      <use href="#organPipe" x="332" y="129"/><use href="#organPipe" x="351" y="91"/>
-      <use href="#organPipe" x="370" y="64"/><use href="#organPipe" x="389" y="24"/>
-      <use href="#organPipe" x="2" y="146"/><use href="#organPipe" x="21" y="186"/>
-    </g>
-    <use href="#number"/>
-    <path d="M-10 240Q95 170 190 225T409 179M-10 247Q95 177 190 232T409 186M-10 254Q95 184 190 239T409 193M-10 261Q95 191 190 246T409 200M-10 268Q95 198 190 253T409 207" stroke="#ffdfb4" fill="none" opacity=".58"/>
-    <use href="#melody" transform="translate(67 239) rotate(-15) scale(1.05)"/>
-    <use href="#melody" transform="translate(147 217) rotate(19) scale(.78)"/>
-    <use href="#melody" transform="translate(369 167) rotate(14) scale(.84)"/>
-    <use href="#glint" x="190" y="66"/><use href="#glint" x="111" y="229"/>
-    <g transform="translate(270 158) rotate(9) scale(1.13)">
-      <use href="#blazer" y="40"/>
-      <g transform="rotate(8)">
-        <use href="#birdFace"/><use href="#smiling"/>
-      </g>
-    </g>
-    <use href="#book" transform="translate(262 255) rotate(5) scale(.82 1.04)"/>
-    <use href="#wing" transform="translate(166 227) rotate(53) scale(.42 .62)"/>
-    <use href="#wing" transform="translate(363 237) rotate(187) scale(.44 .56)"/>
-    <path d="M282 253q16-7 35-9m-35 15 35-9m-35 15 35-9m-35 15 35-9M243 252l-34-13m34 19-34-13m34 19-34-13m34 19-34-13" fill="none" stroke="#753f4c" stroke-width="1.5"/>
-    <path d="M220 252v-15m13 20v-14m61 22v-14m15 10v-14" stroke="#4b2d46" stroke-width="2"/>
-    <path d="M220 252h-4m17 5h-4m65 8h-4m19-4h-4" stroke="#4b2d46" stroke-width="5"/>
-  </g>
-  <g data-art="7" hidden>
-    <defs>
-      <linearGradient id="eveningGlow" x2="0" y2="1">
-        <stop stop-color="#ffbc7e" stop-opacity="0"/>
-        <stop offset=".72" stop-color="#f89665" stop-opacity=".28"/>
-        <stop offset="1" stop-color="#462858" stop-opacity=".87"/>
-      </linearGradient>
-    </defs>
-    <use href="#sunrise" x="295" y="153"/>
-    <use href="#highClouds" opacity=".58"/>
-    <use href="#ridges"/>
-    <use href="#seoulTower" transform="translate(214 62) scale(1.12)"/>
-    <use href="#frontView" transform="translate(-16 152) scale(.59 .47)"/>
-    <path d="M0 6H400V338H0Z" fill="url(#eveningGlow)"/>
-    <path d="M276 173 250 59 301 169 335 59 317 174 397 128 327 193 170 160Z" fill="#fffdaa" opacity=".3"/>
-    <path d="M298 47V161M259 89H337" stroke="#d88c55" stroke-width="19"/>
-    <path d="M298 47V161M259 89H337" stroke="#fffada" stroke-width="13"/>
-    <path d="M298 47V161M259 89H337" stroke="#fff" stroke-width="5"/>
-    <use href="#number"/>
-    <use href="#glint" x="242" y="53"/><use href="#glint" x="363" y="76"/>
-    <use href="#glint" x="148" y="38"/><use href="#glint" x="59" y="208"/>
-    <path d="M0 263 400 231V336H0Z" fill="#54304b"/>
-    <path d="M0 276 400 243M0 304 400 278M50 300l132-22" stroke="#f4a265" stroke-width="3" opacity=".34"/>
-    <use href="#book" transform="translate(232 248) rotate(-5) scale(1.1 .94)"/>
-    <path d="M241 221Q259 180 310 168Q278 184 258 219M232 230Q176 175 122 189Q176 191 193 217Z" fill="#fffbd7" opacity=".92"/>
-    <use href="#lilacSpray" transform="translate(6 235) rotate(-40) scale(1.18)"/>
-    <use href="#lilacSpray" transform="translate(403 240) rotate(10) scale(.97)"/>
-    <use href="#petals" transform="translate(112 263) rotate(62)"/>
-    <use href="#petals" transform="translate(175 197) rotate(102) scale(.72)"/>
-  </g>
-  <g data-art="rest" hidden>
-    <defs>
-      <linearGradient id="quilt" x2=".15" y2="1">
-        <stop stop-color="#94d8b0"/><stop offset=".55" stop-color="#408986"/><stop offset="1" stop-color="#185965"/>
-      </linearGradient>
-      <pattern id="plaid" width="42" height="42" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
-        <path d="M8 0V42M0 8H42" stroke="#fffbc9" stroke-width="10" opacity=".23"/>
-        <path d="M19 0V42M0 19H42" stroke="#fffbc9" stroke-width="1.5" opacity=".7"/>
-      </pattern>
-      <path id="blanket" d="M14 259C42 180 103 147 195 183Q274 217 307 205Q373 177 405 248V338H0Z"/>
-    </defs>
-    <use href="#sunrise" x="118" y="107"/>
-    <use href="#highClouds"/><use href="#ridges" y="-20"/>
-    <use href="#frontView" transform="translate(-14 88) scale(.58 .42)" opacity=".76"/>
-    <path d="M38 0V211M178 0V208M365 0V220M0 93H400M0 200H400" stroke="#ffeec7" stroke-width="9" opacity=".96"/>
-    <path d="M45 0V211M185 0V208M372 0V220M0 100H400" stroke="#925048" stroke-width="3" opacity=".64"/>
-    <path d="M0 0H87Q60 122 33 147Q45 176 51 208H0Z" fill="#fff3d2" opacity=".88"/>
-    <path d="M0 0H34Q41 93 17 140L9 174 24 208H0ZM56 0H67Q50 86 25 130Z" fill="#edd1ab"/>
-    <path d="M0 134Q17 136 41 128L37 145Q18 155 0 149Z" fill="#c9804c"/>
-    <path d="M-4 216Q16 159 97 171Q128 184 208 188Q330 139 410 200V320H-4Z" fill="#b96e55"/>
-    <path d="M122 225Q239 92 380 139Q421 147 391 227Q355 263 260 260Z" fill="#efae65" stroke="#934b44" stroke-width="3"/>
-    <path d="M148 227Q249 117 380 149Q408 158 379 222" fill="none" stroke="#ffe3a2" stroke-width="3" stroke-dasharray="5 5"/>
-    <g transform="translate(263 152) rotate(19) scale(1.45)">
-      <use href="#birdFace"/>
-      <path d="M-52 0q7 10 17 1m39 0q10 12 22 1M-54 6l6-2m70 3 6 1" fill="none" stroke="#653d45" stroke-width="3.4"/>
-      <path d="M-30 15Q-20 6-9 14Q-19 26-30 15Z" fill="#efa545" stroke="#8a4432" stroke-width="1.5"/>
-    </g>
-    <use href="#blanket" fill="url(#quilt)" stroke="#245565" stroke-width="3"/>
-    <use href="#blanket" fill="url(#plaid)"/>
-    <path d="M9 268Q63 128 208 191T382 214" stroke="#d1edbd" stroke-width="11" fill="none"/>
-    <use href="#wing" transform="translate(249 214) scale(-.84 .92) rotate(20)"/>
-    <path d="M116 129h20l-20 22h20M85 60h32L85 93h32" stroke="#4f6574" stroke-width="10" fill="none" opacity=".55"/>
-    <path d="M116 127h20l-20 22h20M85 58h32L85 91h32" stroke="white" stroke-width="6" fill="none"/>
-    <use href="#leaf" transform="translate(30 250) rotate(22) scale(1.7)"/>
-    <use href="#leaf" transform="translate(15 270) rotate(96) scale(1.6)"/>
-  </g>
-  <g data-art="lunch" hidden>
-    <defs>
-      <linearGradient id="tray" x2=".8" y2="1">
-        <stop stop-color="#eff3e7"/><stop offset=".3" stop-color="#a5c2ce"/><stop offset=".45" stop-color="#faf9e8"/>
-        <stop offset=".82" stop-color="#94afc2"/><stop offset="1" stop-color="#edf4e8"/>
-      </linearGradient>
-      <g id="rice">
-        <path d="M-48 4Q-56-4-46-9Q-47-20-33-19Q-31-29-22-24Q-17-32-9-28Q0-37 10-29Q17-31 23-25Q35-28 37-17Q54-17 49-5Q56 6 42 9Q26 19 0 18Q-33 18-48 4Z" fill="#fffdf0" stroke="#c49a69" stroke-width="2"/>
-        <path d="M-33-7l6-3m4 8 5 3m0-17 4-2M-4-7l5 2M11-19l6 3M21-1l4-4m8 8 5-2M4 8l4-2" stroke="#edd5ac" stroke-width="3"/>
-      </g>
-    </defs>
-    <use href="#highClouds"/><use href="#ridges"/>
-    <use href="#frontView" transform="translate(-20 90) scale(.61 .45)"/>
-    <path d="M0 3H400V204H0Z" fill="#ffa54f" opacity=".1"/>
-    <path d="M35 0V196M360 0V196M0 108H400" stroke="#fff1c6" stroke-width="8"/>
-    <path d="M209 24 78 195H0V163L126 24ZM240 44l-48 89H148Z" fill="#fff4b8" opacity=".19"/>
-    <use href="#blazer" transform="translate(218 144) scale(1.41)"/>
-    <g transform="translate(218 111) rotate(-6) scale(1.43)">
-      <use href="#birdFace"/>
-      <use href="#smiling" y="-3"/>
-    </g>
-    <path d="M0 201Q158 190 400 200V336H0Z" fill="#be7146"/>
-    <path d="M0 209Q164 198 400 207M0 239Q175 224 400 234M0 287l400-23" stroke="#f8ba73" stroke-width="3" fill="none"/>
-    <path d="M90 188l82-42" stroke="#536078" stroke-width="11"/><path d="M90 186l82-42" stroke="#f2f4f1" stroke-width="6"/>
-    <use href="#rice" transform="translate(172 141) rotate(-9) scale(.52 .48)"/>
-    <path d="M145 141Q169 142 202 132Q180 165 145 141Z" fill="url(#tray)" stroke="#536078" stroke-width="2.3"/>
-    <use href="#wing" transform="translate(131 184) scale(-.63 .76) rotate(12)"/>
-    <use href="#wing" transform="translate(295 184) rotate(199) scale(.72)"/>
-    <path d="M80 200H334L385 289H14Z" fill="#70433e" opacity=".55"/>
-    <path d="M78 198H324Q337 198 344 212L375 267Q385 282 363 285H38Q16 284 23 267L57 210Q63 198 78 198Z" fill="url(#tray)" stroke="#fff9df" stroke-width="4"/>
-    <g fill="#627d94" stroke="#e3e6df" stroke-width="2">
-      <rect x="76" y="205" width="78" height="26" rx="11"/><rect x="164" y="205" width="78" height="26" rx="11"/><rect x="252" y="205" width="74" height="26" rx="11"/>
-      <ellipse cx="128" cy="256" rx="73" ry="23"/><ellipse cx="274" cy="255" rx="65" ry="22"/>
-    </g>
-    <use href="#rice" transform="translate(126 250) scale(1.29 .98)"/>
-    <path d="M88 221l9-11 18 7 14-8 15 11-19 8-26-1Z" fill="#ef5e32" stroke="#ffb544" stroke-width="3"/>
-    <path d="M175 218q5-12 18-8 14-13 21 0 19-7 21 10l-31 8-24-2Z" fill="#56934a"/>
-    <path d="M184 217l11 4 13-10 14 8" stroke="#add56c" stroke-width="4" fill="none"/>
-    <ellipse cx="279" cy="216" rx="19" ry="10" fill="#ffcc62"/><ellipse cx="303" cy="217" rx="18" ry="9" fill="#f58e53"/>
-    <ellipse cx="274" cy="254" rx="59" ry="18" fill="#f3a748"/>
-    <path d="m235 250 20-6 10 10-19 5Zm46-1 13-6 17 8-12 8Z" fill="#fff4c3"/>
-    <path d="M270 262l9-5m25 5 8-4m-46-13 6 2" stroke="#5d8d3c" stroke-width="4"/>
-    <path d="M320 189q-11-15 1-26t-1-22m26 45q-12-9 1-23" stroke="#fffced" stroke-width="5" fill="none" opacity=".8"/>
-    <use href="#glint" x="86" y="114"/><use href="#glint" x="337" y="83"/>
-  </g>
-  <path d="M0 0H400V28H0Z" fill="url(#topFade)"/>
-  <path d="M0 246H400V337H0Z" fill="url(#seam)"/>
-  <text id="art-label" x="200" y="319" paint-order="stroke" stroke="var(--base)" stroke-width="3" stroke-opacity=".45" fill="#fffbe5" text-anchor="middle" font-size="23" font-weight="800"></text>
-</svg>
+    <div class="land" id="campus" role="img" aria-label="보성여고 교정">
+      <img data-art="home" src="campus/home.webp" alt="" hidden>
+      <img data-art="1" src="campus/1.webp" alt="" hidden>
+      <img data-art="2" src="campus/2.webp" alt="" hidden>
+      <img data-art="3" src="campus/3.webp" alt="" hidden>
+      <img data-art="4" src="campus/4.webp" alt="" hidden>
+      <img data-art="5" src="campus/5.webp" alt="" hidden>
+      <img data-art="6" src="campus/6.webp" alt="" hidden>
+      <img data-art="7" src="campus/7.webp" alt="" hidden>
+      <img data-art="rest" src="campus/rest.webp" alt="" hidden>
+      <img data-art="lunch" src="campus/lunch.webp" alt="" hidden>
+      <div id="period-mark" hidden><b id="period-digit"></b>교시</div>
+      <div id="art-label" hidden></div>
+    </div>
 
 
 </div><section class="meal">        <h3><span class="when" id="mealWhen"></span><span class="tabs" id="mealTabs"></span><span class="sp"></span><span class="kcal" id="mealKcal"></span></h3>
@@ -1097,18 +471,18 @@ function bellNow(n){
   };
 }
 
-// 보성여고 전광판 그림. 색상 순서는 상단, 하늘, 수평선, 그림자, 급식 영역.
+// 마스코트 장면별 제목과 왼쪽 시간·날씨·급식 영역의 색상
 const campusThemes = {
-  home:  ["진실 · 사랑 · 거룩", "#10376e", "#2366aa", "#ffdba2", "#375878", "#102e52"],
-  1:     ["보성의 아침", "#085360", "#16747c", "#ffe3a6", "#215955", "#073c43"],
-  2:     ["교화 · 라일락", "#443573", "#7452a1", "#ffcfce", "#735184", "#392858"],
-  3:     ["융합 탐구", "#15367d", "#205bb2", "#74cce6", "#214984", "#112d60"],
-  4:     ["푸른 운동장", "#7a3425", "#ab4a26", "#ffd580", "#bc6441", "#532d27"],
-  5:     ["교목 · 소나무", "#153e3a", "#306946", "#bad478", "#315b41", "#12382e"],
-  6:     ["보성의 찬양", "#6a2045", "#a03763", "#f4a29c", "#773e62", "#501f3b"],
-  7:     ["진실 · 사랑 · 거룩", "#242650", "#514480", "#f99a77", "#654262", "#26203e"],
-  rest:  ["쉬는 시간", "#16465e", "#317186", "#ffeeb8", "#497f82", "#193c4c"],
-  lunch: ["점심시간", "#853724", "#9b5420", "#ffca81", "#ab6b3a", "#503225"]
+  home:  ["진실 · 사랑 · 거룩", "#10376e", "#2366aa", "#102e52"],
+  1:     ["보성의 아침", "#085360", "#16747c", "#073c43"],
+  2:     ["교화 · 라일락", "#443573", "#7452a1", "#392858"],
+  3:     ["융합 탐구", "#15367d", "#205bb2", "#112d60"],
+  4:     ["푸른 운동장", "#7a3425", "#ab4a26", "#532d27"],
+  5:     ["교목 · 소나무", "#153e3a", "#306946", "#12382e"],
+  6:     ["보성의 찬양", "#6a2045", "#a03763", "#501f3b"],
+  7:     ["기도하는 오후", "#242650", "#514480", "#26203e"],
+  rest:  ["쉬는 시간", "#16465e", "#317186", "#193c4c"],
+  lunch: ["점심시간", "#853724", "#9b5420", "#503225"]
 };
 
 function paintCampus(bell, worship){
@@ -1122,11 +496,11 @@ function paintCampus(bell, worship){
   if(aside.dataset.scene === key) return;
   aside.dataset.scene = key;
   const [label, ...palette] = campusThemes[key];
-  ["--top","--sky","--horizon","--shade","--base"].forEach((name,i) => {
+  ["--top","--sky","--base"].forEach((name,i) => {
     aside.style.setProperty(name, palette[i]);
   });
-  for(const group of $$("[data-art]",aside)){
-    group.toggleAttribute("hidden",group.dataset.art !== key);
+  for(const image of $$("[data-art]",aside)){
+    image.hidden = image.dataset.art !== key;
   }
   const digit = /^[1-7]$/.test(key) ? key : "";
   $("#period-mark").toggleAttribute("hidden", !digit);
@@ -1779,7 +1153,6 @@ function fitAll(){
 function layout(){
   const scale=Math.min(innerWidth/1700,innerHeight/1080);
   const stage=$("#stage");
-  stage.style.setProperty("--board-scale",scale);
   stage.style.width=innerWidth/scale+"px";
   stage.style.transform="translateY("+Math.max(0,(innerHeight-1080*scale)/2)+"px) scale("+scale+")";
   fitAll();
