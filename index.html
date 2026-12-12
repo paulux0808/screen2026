@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0b1712">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#103eac">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -16,252 +16,120 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-/*
-  배치 (1920 × 1080 을 기준으로 그리고, 화면 크기에 맞춰 통째로 키우고 줄인다. 아래 px 는 모두 그 기준 값이다)
-    머리     시계 · 날짜 · 지금 일과 · 날씨
-    틀       일과 줄 → 오늘(넓게) | 내일 → 공지 띠 → 급식 | 기도 | 학생현황
-    맨 아래  상태 · 단추 (마우스를 움직일 때만 단추가 보인다)
-  아침 예배 시간에는 틀 안이 찬송·성경으로 바뀐다.
-*/
-:root{
-  --board:#0b1712; --board-top:#10211a; --panel:#0f1f18; --wash:#152b21; --wash-hi:#1b3629;
-  --chalk:#f6f4ec; --chalk-2:#c4d3c9; --chalk-3:#829e8f;
-  --rule:rgba(246,244,236,.24); --rule-strong:rgba(246,244,236,.36); --hair:rgba(246,244,236,.11);
-  --today:#f7d463; --today-dim:rgba(247,212,99,.16); --today-ink:#231a00;
-  --notice:#ff9c8a; --sat:#8fd0ff;
-  --ok:#58d39a; --warn:#ffc04d; --err:#ff6b6b;
-  --sans:"Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo","Nanum Gothic",system-ui,sans-serif;
-  color-scheme:dark;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-[hidden]{display:none!important}
-html,body{height:100%;overflow:hidden;background:var(--board)}
-body{
-  font-family:var(--sans);color:var(--chalk);
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-  user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
-}
-body.idle,body.idle *{cursor:none!important}
-
-#fit{position:relative;height:100%;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,var(--board-top) 0%,var(--board) 72%)}
-#stage{position:absolute;left:0;top:0;transform-origin:0 0;display:flex;flex-direction:column;padding:18px 38px 8px}
-
-/* ── 머리 ───────────────────────────────────────── */
-.top{flex:none;display:flex;align-items:center;gap:28px;height:128px;padding:0 4px 12px}
-.clock{font-size:112px;font-weight:900;line-height:1;letter-spacing:-.035em;font-variant-numeric:tabular-nums;text-shadow:0 2px 18px rgba(0,0,0,.35)}
-.clock .c{display:inline-block;margin:0 .02em;transform:translateY(-.07em);color:var(--today);animation:blink 2s steps(1,end) infinite}
-@keyframes blink{0%,50%{opacity:1}50.01%,100%{opacity:.28}}
-.date-wrap{display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0}
-.date{font-size:50px;font-weight:800;letter-spacing:-.015em;line-height:1.08;white-space:nowrap}
-.date .wd{margin-left:.28em;font-weight:700;color:var(--chalk-2)}
-.date .wd.sat{color:var(--sat)} .date .wd.sun{color:var(--notice)}
-.now-pill{
-  display:inline-flex;align-items:center;gap:10px;align-self:flex-start;
-  font-size:23px;font-weight:800;line-height:1.2;padding:5px 16px;border-radius:999px;
-  background:rgba(246,244,236,.09);border:1.5px solid var(--hair);color:var(--chalk-2);
-  white-space:nowrap;font-variant-numeric:tabular-nums;
-}
-.now-pill::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--chalk-3);flex:none}
-.now-pill.live{background:var(--today-dim);border-color:rgba(247,212,99,.48);color:var(--today)}
-.now-pill.live::before{background:var(--today);box-shadow:0 0 10px var(--today)}
-.wx{margin-left:auto;display:flex;align-items:center;gap:18px;padding:10px 22px;border-radius:14px;background:rgba(246,244,236,.045);border:1.5px solid var(--hair)}
-.wxi{width:74px;height:74px;flex:none}
-.wx .now{font-size:68px;font-weight:900;line-height:1;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
-.wx .sub{display:flex;flex-direction:column;gap:2px;font-size:24px;font-weight:700;line-height:1.18;color:var(--chalk-2);white-space:nowrap}
-.wx .sub b{font-size:26px;font-weight:800;color:var(--chalk)}
-.wx .meta{display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums}
-.wx .pop{color:var(--sat)}
-
-/* ── 틀 ─────────────────────────────────────────── */
-.frame{
-  flex:1 1 0;min-height:0;display:flex;flex-direction:column;overflow:hidden;background:var(--panel);
-  border:2px solid var(--rule-strong);border-radius:12px;
-  box-shadow:0 12px 36px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.05);
-}
-
-/* 일과 줄: 교시와 점심을 시간 길이대로 늘어놓고 지금 자리를 표시한다 */
-.bells{flex:none;display:flex;height:56px;background:rgba(0,0,0,.2);border-bottom:2px solid var(--rule)}
-.bell{
-  flex:1 0 0;min-width:0;display:flex;align-items:baseline;justify-content:center;gap:9px;
-  overflow:hidden;white-space:nowrap;line-height:56px;border-left:1px solid var(--hair);
-  transition:opacity .3s ease,background-color .3s ease;
-}
-.bell:first-child{border-left:0}
-.bell b{font-size:25px;font-weight:800}
-.bell span{font-size:20px;font-weight:700;color:var(--chalk-3);font-variant-numeric:tabular-nums}
-.bell.gap{background:rgba(0,0,0,.28)}
-.bell.rest b{font-weight:700;color:var(--chalk-2)}
-.bell.past{opacity:.35}
-.bell.now{background:linear-gradient(var(--today-ink),var(--today-ink)) left bottom / var(--p,0%) 7px no-repeat,var(--today)}   /* 아래 검은 줄 = 지나간 만큼 */
-.bell.now b,.bell.now span{color:var(--today-ink);font-weight:900}
-.bell.soon{background:var(--today-dim);box-shadow:inset 0 0 0 2.5px var(--today)}
-.bell.soon b,.bell.soon span{color:var(--today)}
-
-/* 오늘 · 내일 */
-.days{flex:1 1 0;min-height:0;display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr)}
-.day{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;padding:14px 28px 8px}
-.day + .day{border-left:2px solid var(--rule)}
-.day.today{background:linear-gradient(180deg,var(--wash-hi) 0%,var(--wash) 140px);box-shadow:inset 0 4px 0 var(--today)}
-.day-h{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px;min-height:78px;padding-bottom:8px;border-bottom:2px solid var(--hair)}
-.dl{display:flex;align-items:baseline;gap:16px;min-width:0}
-.dl b{font-size:58px;font-weight:900;line-height:1.12;color:var(--today);white-space:nowrap;letter-spacing:-.02em}
-.day.next .dl b{font-size:46px;font-weight:800;color:var(--chalk)}
-.dl span{font-size:34px;font-weight:700;color:var(--chalk-2);white-space:nowrap;font-variant-numeric:tabular-nums}
-.dl em{
-  font-style:normal;font-size:22px;font-weight:800;color:var(--sat);align-self:center;white-space:nowrap;
-  background:rgba(143,208,255,.12);border:1.5px solid rgba(143,208,255,.35);border-radius:999px;padding:3px 14px;
-}
-.hd-r{display:flex;align-items:center;gap:14px;flex:none}
-.night{display:inline-flex;align-items:baseline;gap:10px;white-space:nowrap;padding:5px 16px;border-radius:10px;background:rgba(246,244,236,.07);border:1px solid var(--hair)}
-.night i{font-style:normal;font-size:22px;font-weight:700;color:var(--chalk-3)}
-.night b{font-size:38px;font-weight:800;line-height:1.05}
-.day.next .night b{font-size:34px}
-.night.off{background:transparent}
-.night.off b{font-size:27px;font-weight:700;color:var(--chalk-3)}
-.pg{
-  font-size:24px;font-weight:800;color:var(--today);font-variant-numeric:tabular-nums;cursor:pointer;
-  padding:3px 12px;border-radius:999px;background:var(--today-dim);border:1px solid rgba(247,212,99,.38);
-}
-.pg:empty{display:none!important}
-
-/* 일정 줄 */
-.list{list-style:none;flex:1 1 0;min-height:0;overflow:hidden;font-size:var(--fs,54px);padding-top:4px}
-.list.flip{animation:flip .42s cubic-bezier(.22,1,.36,1)}
-@keyframes flip{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.ev{display:flex;align-items:baseline;gap:.42em;padding:.2em .14em;border-bottom:1px solid var(--hair);line-height:1.24;border-radius:6px}
-.ev:last-child{border-bottom:0}
-.ev.past{opacity:.38}                                                   /* 교시가 이미 끝난 일정 */
-.ev.now{background:linear-gradient(90deg,rgba(247,212,99,.18),rgba(247,212,99,.03));box-shadow:inset 5px 0 0 var(--today);padding-left:.34em}
-.cb{flex:none;width:max(2.65em,118px)}                                 /* 칩 칸: 부서 이름이 길든 짧든 폭이 같다 */
-.chip{
-  display:block;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  font-size:max(.55em,25px);font-weight:800;line-height:1.32;padding:.15em .14em;border-radius:.32em;
-  background:hsl(var(--dh) calc(var(--ds) + 24%) 81%);color:hsl(var(--dh) 58% 13%);box-shadow:inset 0 -1px 0 rgba(0,0,0,.15);
-}
-.chip.l5{font-size:max(.46em,21px)} .chip.l6{font-size:max(.39em,18px)} .chip.l7{font-size:max(.33em,16px)}
-.body{flex:1;min-width:0;font-weight:700;letter-spacing:-.012em;word-break:keep-all;overflow-wrap:anywhere}
-.tg{
-  display:inline-block;font-style:normal;font-size:max(.5em,23px);font-weight:700;line-height:1.25;white-space:nowrap;vertical-align:.15em;
-  padding:.07em .52em;margin-left:.42em;border-radius:.32em;background:rgba(246,244,236,.13);color:var(--chalk-2);
-}
-.tg.now{background:var(--today);color:var(--today-ink);font-weight:900}   /* 지금 그 교시 */
-.tg.cat{margin-left:0;background:transparent;border:1.5px solid rgba(246,244,236,.34)}
-.nw{white-space:nowrap}
-.empty{display:flex;align-items:center;justify-content:center;height:100%;min-height:120px;text-align:center;font-size:.68em;font-weight:600;color:var(--chalk-3);border:0!important}
-
-/* 공지 띠 (있을 때만) */
-.notices{flex:none;display:flex;align-items:center;gap:22px;padding:11px 28px;border-top:2px solid var(--rule);background:linear-gradient(90deg,rgba(255,156,138,.18),rgba(255,156,138,.08))}
-.notices .nl{flex:none;font-size:28px;font-weight:900;color:#380e07;background:var(--notice);border-radius:8px;padding:.14em .66em;letter-spacing:.02em}
-.notices .list{flex:1;max-height:112px;padding-top:0;font-size:var(--fs,42px)}
-.nt{position:relative;padding:.08em 0 .08em .68em;font-weight:800;line-height:1.24;word-break:keep-all;overflow-wrap:anywhere}
-.nt::before{content:"";position:absolute;left:0;top:.6em;width:.28em;height:.28em;border-radius:50%;background:var(--notice)}
-.notices .pg{color:var(--notice);background:rgba(255,156,138,.16);border-color:rgba(255,156,138,.4)}
-
-/* 아래 줄: 급식 · 기도 · 학생현황 */
-.info{flex:none;display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1.24fr) minmax(0,1fr);height:194px;border-top:2px solid var(--rule);background:rgba(0,0,0,.14)}
-.cell{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0;overflow:hidden;padding:12px 26px}
-.cell + .cell{border-left:2px solid var(--rule)}
-.cell h3{flex:none;display:flex;align-items:center;gap:12px;font-size:25px;font-weight:800;letter-spacing:.02em;line-height:1.2;color:var(--chalk-3);white-space:nowrap}
-.cell h3 .sp{flex:1}
-.cell h3 > b{font-size:34px;font-weight:900;letter-spacing:0;line-height:1;color:var(--chalk);font-variant-numeric:tabular-nums}
-/* 급식: 남은 끼니만. 둘이면 번갈아 보이고, 이름표를 누르면 그 끼니로 넘어간다 */
-.tabs{display:inline-flex;gap:8px}
-.tab{font-size:28px;font-weight:800;letter-spacing:0;line-height:1.15;padding:2px 12px;border-radius:8px;color:var(--chalk-3);border:1.5px solid transparent;cursor:pointer;transition:color .25s ease,background-color .25s ease}
-.tab.on{color:var(--today-ink);background:var(--today);border-color:var(--today)}
-.when{font-size:21px;font-weight:800;color:var(--chalk-2);padding:2px 10px;border-radius:999px;background:rgba(246,244,236,.08)}
-.when:empty{display:none}
-.kcal{font-size:24px;font-weight:700;letter-spacing:0;color:var(--chalk-2);font-variant-numeric:tabular-nums}
-.menus{flex:1 1 0;min-height:0;overflow:hidden;display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr)}
-.menus > *{grid-area:1 / 1;min-height:0}
-.menu{overflow:hidden;margin-left:-.85em;font-size:var(--fs,40px);font-weight:700;line-height:1.28;word-break:keep-all;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
-.menu.on{opacity:1;visibility:visible;transition:opacity .45s ease}
-.dish{display:inline-block;position:relative;padding-left:.85em}        /* 가운뎃점은 음식 앞에 찍고, 줄 맨 앞의 점은 칸 밖으로 밀려 잘린다 */
-.dish::before{content:"";position:absolute;left:.34em;top:.55em;width:.16em;height:.16em;border-radius:50%;background:var(--today);opacity:.75}
-.none{align-self:center;font-size:28px;font-weight:600;color:var(--chalk-3)}
-/* 기도: 이번 주 다섯 날 + 오늘 찬송·성경 */
-.dv{min-width:0;overflow:hidden;font-size:27px;font-weight:700;letter-spacing:0;color:var(--chalk-2);cursor:pointer}
-.dv b{font-weight:800;color:var(--today)}
-.week{flex:1 1 0;min-height:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.wk{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;text-align:center;border-radius:8px;background:rgba(246,244,236,.055);border:1px solid var(--hair);padding:4px}
-.wk .d{font-size:21px;font-weight:700;color:var(--chalk-3);white-space:nowrap;font-variant-numeric:tabular-nums}
-.wk .n{font-size:42px;font-weight:800;line-height:1.18;white-space:nowrap;overflow:hidden}
-.wk .n.nil{color:var(--chalk-3);font-weight:600}
-.wk.past{opacity:.42}
-.wk.now{background:var(--today);border-color:var(--today);box-shadow:0 4px 14px rgba(247,212,99,.22)}
-.wk.now .d{color:#5e4600;font-weight:800}
-.wk.now .n{color:var(--today-ink);font-weight:900}
-/* 학생현황: 학년 × 반 표 */
-.stu{flex:1 1 0;min-height:0;display:grid;grid-template-columns:auto repeat(var(--n,6),minmax(0,1fr)) auto;align-content:space-between;align-items:baseline;column-gap:6px;font-variant-numeric:tabular-nums}
-.stu .gh,.stu .ch,.stu .th{font-size:19px;font-weight:700;color:var(--chalk-3);padding-bottom:2px;border-bottom:1px solid var(--hair);white-space:nowrap}
-.stu .ch,.stu .th{text-align:right}
-.stu .th{padding-left:12px}
-.stu .g{font-size:24px;font-weight:800;color:var(--chalk-2);white-space:nowrap;padding-right:8px}
-.stu .c{font-size:min(25px,calc(176px / var(--n,6)));font-weight:600;color:var(--chalk-2);text-align:right}
-.stu b{font-size:30px;font-weight:900;line-height:1;text-align:right;padding-left:12px}
-
-/* ── 아침 예배: 그 시간에만 찬송·성경이 틀을 가득 채운다 ── */
-.worship{display:none;flex:1 1 0;min-height:0;flex-direction:column;justify-content:center;gap:20px;overflow:hidden;padding:24px 48px 28px;background:linear-gradient(180deg,var(--wash-hi) 0%,var(--wash) 100%)}
-.wh{display:flex;align-items:baseline;gap:26px;padding-bottom:14px;border-bottom:2px solid var(--hair)}
-.wh b{font-size:58px;font-weight:900;color:var(--today)}
-.wh span{font-size:36px;font-weight:700;color:var(--chalk-2);font-variant-numeric:tabular-nums}
-.wh .wp{margin-left:auto;font-size:50px;font-weight:800;color:var(--chalk-2)}
-.wh .wp strong{margin-left:.32em;font-weight:900;color:var(--chalk)}
-.wb{flex:1 1 0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-rows:minmax(0,1fr)}
-.wb.one{grid-template-columns:minmax(0,1fr)}
-.wb.txt{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
-.wcol{min-width:0;min-height:0;overflow:hidden;display:grid;grid-template-rows:auto 1fr;padding:0 34px;text-align:center}
-.wcol:first-child{padding-left:0} .wcol:last-child{padding-right:0}
-.wcol + .wcol{border-left:2px solid var(--rule)}
-.wcol i{display:block;font-style:normal;font-size:52px;font-weight:800;color:var(--chalk-3);letter-spacing:.1em}
-.wcol b{display:block;align-self:center;font-weight:900;line-height:1.14;white-space:nowrap;overflow:hidden;letter-spacing:-.02em}
-.wcol .wtext,.wcol .pg{display:none}
-.wcol.has-text{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);column-gap:22px;align-items:center;text-align:left}
-.wcol.has-text i{font-size:48px}
-.wcol.has-text .pg{display:block;font-size:30px}
-.wcol.has-text .wtext{display:block;grid-column:1 / -1;align-self:stretch;margin-top:8px;padding:12px 0 0;border-top:2px solid var(--hair);font-size:var(--fs,48px);line-height:1.35}
-.wtext .vs{padding:.12em 0;font-weight:600;word-break:keep-all;overflow-wrap:anywhere}
-.wtext .vs.n{padding-left:1.15em;text-indent:-1.15em}
-.wtext .vn{display:inline-block;min-width:1.45em;margin-right:.32em;text-indent:0;text-align:center;font-size:.58em;font-weight:900;color:var(--today-ink);background:var(--today);border-radius:.28em;padding:.04em .28em;vertical-align:.2em}
-#stage.worship-on .bells,#stage.worship-on .days,#stage.worship-on .notices,#stage.worship-on .info{display:none}
-#stage.worship-on .worship{display:flex}
-
-/* ── 맨 아래 줄 ─────────────────────────────────── */
-.status{flex:none;height:40px;display:flex;align-items:center;gap:12px;padding:2px 4px 0;font-size:20px;font-weight:600;color:var(--chalk-3);white-space:nowrap;overflow:hidden}
-.dot{flex:none;width:11px;height:11px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
-.dot.warn{background:var(--warn);box-shadow:0 0 8px var(--warn)}
-.dot.err{background:var(--err);box-shadow:0 0 8px var(--err)}
-.status .sp{flex:1}
-.status .stxt,.status .cr{min-width:0;overflow:hidden;text-overflow:ellipsis}
-#schoolCode{font-variant-numeric:tabular-nums;letter-spacing:.04em}
-#schoolCode:empty{display:none}
-.ctrl{display:flex;align-items:center;gap:8px;transition:opacity .35s ease}
-body.idle .ctrl{opacity:0;pointer-events:none}                         /* 아무도 만지지 않으면 단추를 감춘다 */
-.status button{
-  font:inherit;font-size:19px;font-weight:700;color:var(--chalk);cursor:pointer;
-  background:rgba(246,244,236,.09);border:1.5px solid var(--rule);border-radius:999px;padding:2px 15px;
-}
-.status button:hover{background:rgba(246,244,236,.2);border-color:var(--chalk-2)}
-.status button:focus-visible{outline:3px solid var(--today);outline-offset:2px}
-.status button.hl{background:var(--today);border-color:var(--today);color:var(--today-ink)}
-.status button:disabled{opacity:.5;cursor:wait}
-
-.toast{
-  position:absolute;left:50%;top:24px;transform:translateX(-50%);z-index:6;pointer-events:none;
-  padding:10px 26px;border-radius:999px;background:rgba(15,31,24,.95);border:1.5px solid var(--today);
-  color:var(--today);font-size:24px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.45);
-  transition:opacity .3s ease,transform .3s ease;
-}
-.toast.hide{opacity:0;transform:translate(-50%,-10px)}
-
-.overlay{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:80px;text-align:center;background:rgba(11,23,18,.95)}
-.overlay b{font-size:62px;font-weight:900}
-.overlay p{font-size:35px;font-weight:600;color:var(--chalk-2);line-height:1.42;max-width:1400px;word-break:keep-all}
-.overlay small{font-size:27px;color:var(--chalk-3);max-width:1500px;word-break:break-all}
-
-@media (prefers-reduced-motion:reduce){
-  .clock .c,.list.flip{animation:none}
-  .menu,.menu.on,.tab,.bell,.toast,.ctrl{transition:none}
-}
+*{box-sizing:border-box;margin:0;min-width:0;min-height:0}
+[hidden],.pg:empty,.hide,.menu:not(.on),#stage:not(.worship-on) .worship,.worship-on .frame,.worship-on .meal{display:none!important}
+:root{--ink:#122343;--blue:#124ecd;--muted:#506381;--line:#d1dceb;--paper:#eff4fb}
+body{background:var(--paper);color:var(--ink);font:650 24px/1.3 "Pretendard Variable",Pretendard,"Malgun Gothic","Noto Sans CJK KR",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.035em;overflow:hidden}
+body.idle{cursor:none}
+b,strong{font-weight:820}
+em,i{font-style:normal}
+#fit{position:absolute;inset:0;overflow:hidden}
+#stage{transform-origin:0 0;display:grid;grid-template-columns:432px 1fr;grid-template-rows:1fr 48px;height:1080px}
+aside{grid-row:1/3;display:flex;flex-direction:column;background:#092b69;color:white}
+.sky{background:linear-gradient(#103eac 8%,#1d62d0 58%,#78bbf6);text-align:center;padding-top:36px;display:flex;flex-direction:column;flex:1}
+.brand,.date,.wx,.wh,.wp,.day-h,.dl,.hd-r,.night,.notices,.nl,h3,.tabs,.status,.ctrl,.bell,.head,.wcol{display:flex;align-items:center}
+.brand,.date,.wx{justify-content:center;gap:13px}
+.brand{font-size:32px;letter-spacing:.035em}
+.brand svg{width:48px}
+.clock{font:700 140px/1.14 Arial,sans-serif;letter-spacing:-.065em;padding-right:10px;margin-top:24px}
+.clock .c{font-size:.84em;vertical-align:9%;margin:0 .045em}
+.date{font-size:37px;font-weight:750}
+.wx{margin:32px 0 8px}
+.wxi{width:74px}
+#wxNow{font:700 52px Arial}
+.sub{text-align:left;font-size:27px}
+.meta{display:flex;gap:14px;font-size:22px;color:#f1f8ff}
+.land{width:100%;flex:1;display:block}
+.meal{height:462px;padding:12px 34px 30px;display:flex;flex-direction:column}
+.meal h3{border-bottom:2px solid #42609a;padding-bottom:16px;gap:14px}
+.tabs{gap:16px;color:#abc2e9}
+.tab{cursor:pointer}
+.tab.on{color:#ffda70}
+.when,.kcal{font-size:23px;color:#dbeaff}
+.sp{flex:1}
+.menus{flex:1;display:grid;align-items:center;text-align:center;overflow:hidden}
+.menu,.none{line-height:1.48;overflow-wrap:anywhere;word-break:keep-all}
+.dish{display:block}
+.frame{display:flex;flex-direction:column;gap:22px;padding:26px 32px 0}
+.head{gap:24px}
+#nowPill{font-size:28px;color:var(--blue);white-space:nowrap}
+#nowPill:before,.dot{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:#0a9473;margin-right:11px}
+.bells{display:flex;flex:1;gap:5px}
+.bell{flex:1!important;flex-direction:column;border-radius:12px;padding:9px 0;background:#dce6f5;font-size:25px;gap:1px}
+.bell span{font-size:21px;font-weight:650}
+.bell.past{background:#e4ebf5;color:#687998}
+.bell.now,.bell.soon{background:var(--blue);color:white}
+.bell.now{background:linear-gradient(to right,#073caf var(--p),#215cda var(--p))}
+.gap{display:none}
+.notices{border-radius:16px;background:#ffdc76;padding:12px 24px;gap:22px;color:#342606;height:108px}
+.nl{gap:10px;font-size:32px;font-weight:850;padding-right:22px;border-right:2px solid #d2a83e}
+.nl svg,h3 svg{width:36px;height:36px;flex:none}
+#list-notice{display:flex;flex-direction:column;justify-content:flex-start;line-height:1.26;font-weight:750}
+.days,.info,.wb{display:grid;grid-template-columns:1.08fr 1fr;gap:22px}
+.days,.wb{flex:1}
+.day,.cell,.wcol{display:flex;flex-direction:column;border-radius:22px;background:white;border:1px solid var(--line);overflow:hidden}
+.day-h,.wh{justify-content:space-between;gap:14px;padding:20px 24px;background:#dbe6f7}
+.today .day-h{background:var(--blue);color:white}
+.dl,.hd-r,.night{gap:12px;white-space:nowrap}
+.dl b{font-size:40px}
+.dl span,.night i{font-size:25px;font-weight:600}
+.dl em{font-size:21px}
+.night b{font-size:29px}
+.pg{cursor:pointer;font:700 21px Arial;background:#14295320;padding:6px 10px;border-radius:8px;white-space:nowrap}
+.today .pg{background:#ffffff33}
+.list{padding:0;list-style:none;flex:1;overflow:hidden;font-size:var(--fs);overflow-wrap:anywhere;word-break:keep-all}
+.ev{display:flex;align-items:baseline;gap:.42em;padding:.44em 18px;font-weight:740;border-bottom:1px solid #dce4ee;line-height:1.32}
+.cb{flex:none;width:3.1em;text-align:center}
+.chip{display:block;font-size:.69em;line-height:1.65;border-radius:8px;color:hsl(var(--dh),60%,29%);background:hsl(var(--dh),65%,93%);font-weight:780}
+.chip.l5{font-size:.59em}.chip.l6{font-size:.51em}.chip.l7{font-size:.44em}
+.tg{font-size:.78em;color:var(--muted);font-weight:650;display:inline-block;margin-left:.3em}
+.cat{margin:0;color:var(--blue)}
+.ev.now{background:#e1efff;box-shadow:inset 7px 0 var(--blue);color:#0643bb}
+.ev.now .chip,.wk.now{background:var(--blue);color:white}
+.tg.now{color:inherit;font-weight:800}
+.ev.past,.empty{color:#687992}
+.empty{display:grid;place-items:center;height:100%;font-size:.8em}
+.info{height:256px}
+.cell{padding:18px 22px}
+h3{font-size:31px;gap:10px}
+h3 svg,#stuTotal,.dv{color:var(--blue)}
+.dv{font-size:25px;cursor:pointer;white-space:nowrap}
+.week{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;flex:1;margin-top:18px}
+.wk{display:grid;place-content:center;text-align:center;gap:12px;background:var(--paper);border-radius:13px}
+.d{font-size:23px}.n{font-weight:820;font-size:32px}.wk.past{color:var(--muted)}
+.stu{display:grid;grid-template-columns:1.35fr repeat(var(--n),1fr) 1.15fr;flex:1;text-align:center;font-size:26px;margin-top:6px}
+.stu>*{display:grid;place-items:center;border-top:1px solid var(--line)}
+.gh,.ch,.th{font-size:.84em;color:var(--muted);border:0}
+.stu b{color:var(--blue);background:#edf4ff}
+.status{margin:0 34px;color:var(--muted);font-size:18px;gap:16px;white-space:nowrap}
+.dot{margin:0 -7px 0 0}.warn{background:#df9100}.err{background:#d62737}
+.stxt{overflow:hidden;text-overflow:ellipsis}
+.ctrl{gap:6px}
+.idle .ctrl{display:none}
+button{border:0;background:#d7e3f7;color:var(--ink);font:inherit;cursor:pointer;padding:5px 12px;border-radius:8px}
+button:hover{color:white;background:var(--blue)}
+.overlay,.toast{position:absolute;inset:0 0 48px 432px;display:grid;align-content:center;justify-items:center;gap:24px;background:var(--paper);padding:70px;text-align:center}
+.overlay b{font-size:48px}
+.toast{inset:auto 40px 60px auto;background:#081e4b;color:white;padding:20px;border-radius:12px;z-index:2}
+.worship-on .worship{display:flex;flex-direction:column;padding:32px 32px 0;gap:24px}
+.wh{font-size:32px;background:transparent;justify-content:flex-start}
+.wh b{font-size:54px}
+.wp{margin-left:auto;gap:18px}.wp strong{font-size:44px;color:var(--blue)}
+.wb{grid-template-columns:1fr 1fr}.wb.one{grid-template-columns:1fr}
+.wcol{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto 1fr;gap:16px;padding:30px;font-size:42px}
+.wcol i,.vn{color:var(--blue);font-weight:800}
+.wtext{grid-column:1/-1;height:100%;line-height:1.52;font-weight:650}
+.vs{padding:.3em 0}.vn{margin-right:.45em}
+.wcol:not(.has-text){display:flex;justify-content:center;font-size:58px}
+.wcol:not(.has-text) ul{display:none}
+#list-notice{height:100%}
+.nt{flex:none}
+#list-notice:before,#list-notice:after{content:"";margin-block:auto}
+.notices .pg{flex:none;width:106px;text-align:center}
+.next .ev{padding-block:.25em}
+.head:has(#bells[hidden]):has(#nowPill[hidden]){display:none}
+.worship-on .land{flex:none;height:230px;margin-top:auto}
+.worship-on .sky{padding-top:180px}
 </style>
 </head>
 <body>
@@ -300,30 +168,51 @@ body.idle .ctrl{opacity:0;pointer-events:none}                         /* 아무
 
 <div id="fit">
 <div id="stage">
-  <header class="top">
-    <div class="clock" aria-label="현재 시각"><span id="hh">--</span><span class="c">:</span><span id="mm">--</span></div>
+<aside><div class="sky"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.4"><path d="M16 2V16M11 7H21M2 12V25L16 30L30 25V12L16 18Z M16 18V30M6 18L12 21M26 18L20 21"/></svg><span id="school"></span></div>    <div class="clock" aria-label="현재 시각"><span id="hh">--</span><span class="c">:</span><span id="mm">--</span></div>
     <div class="date-wrap">
       <div class="date"><span id="dmd">-</span><span class="wd" id="dwd"></span></div>
-      <div class="now-pill" id="nowPill" hidden></div>
-    </div>
-    <div class="wx" id="wx" hidden>
+</div>    <div class="wx" id="wx" hidden>
       <svg class="wxi" viewBox="0 0 64 64" aria-hidden="true"><use id="wxUse" href="#wx-sun"/></svg>
       <b class="now" id="wxNow"></b>
       <div class="sub"><b id="wxCond"></b><div class="meta"><span id="wxRange"></span><span class="pop" id="wxPop"></span></div></div>
     </div>
-  </header>
-
-  <div class="frame">
-    <section class="worship" id="worship">
+<svg class="land" viewBox="0 0 432 225" preserveAspectRatio="none" aria-hidden="true">
+  <circle cx="123" cy="108" r="54" fill="#ffe087"/>
+  <g stroke="white" fill="none" stroke-width="3" stroke-linecap="round">
+    <path d="M48 42q10 0 14 8 5-9 14-9M84 23q7 0 10 6 4-7 11-7"/>
+    <path opacity=".65" d="M0 95h84m-55 10h94m228-36h81m-45-9h27"/>
+  </g>
+  <path fill="#6297e8" d="M0 113l56 10 45-7 98 25 129-18 104-29v131H0"/>
+  <path fill="#316bcb" d="M0 128q73 5 160 37l144-45 128 23v82H0"/>
+  <g fill="#174ca8">
+    <path d="M302 110l4-57h6l4 57zm-3-58-4-12h28l-4 12zm4-15 2-6h8l2 6z"/>
+    <path stroke="#174ca8" stroke-width="2.5" d="M309 0v45"/>
+    <path d="M0 198Q100 188 183 144T309 102Q362 102 432 146V225H0"/>
+  </g>
+  <path fill="#103f8f" d="M0 143q53-20 177 20t255-16v78H0"/>
+  <path fill="#092b69" d="M0 159q115 58 244 23t188-23v66H0"/>
+</svg>
+</div><section class="meal">        <h3><span class="when" id="mealWhen"></span><span class="tabs" id="mealTabs"></span><span class="sp"></span><span class="kcal" id="mealKcal"></span></h3>
+        <div class="menus">
+          <p class="menu" id="menu-lunch"></p>
+          <p class="menu" id="menu-dinner"></p>
+          <p class="none" id="mealNone" hidden>급식 정보가 없습니다</p>
+        </div>
+</section></aside>    <section class="worship" id="worship">
       <div class="wh"><b>아침 예배</b><span id="wTime"></span><span class="wp" id="wPray" hidden>기도<strong></strong></span></div>
       <div class="wb" id="wBody">
         <div class="wcol" id="w-hymn" data-pager><i>찬송</i><b></b><span class="pg" title="다음 쪽"></span><ul class="list wtext" id="w-hymn-text" data-every="25000"></ul></div>
         <div class="wcol" id="w-bible" data-pager><i>성경</i><b></b><span class="pg" title="다음 쪽"></span><ul class="list wtext" id="w-bible-text" data-every="25000"></ul></div>
       </div>
     </section>
-
-    <div class="bells" id="bells" hidden></div>
-
+  <div class="frame">
+<div class="head">    <div class="bells" id="bells" hidden></div>
+      <div class="now-pill" id="nowPill" hidden></div>
+</div>    <section class="notices" id="notices" data-pager hidden>
+      <div class="nl"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.4"><path d="M3 12H10L26 5V27L10 20H3ZM10 12V20M6 20L9 28H14L11 21M29 13V19"/></svg>공지</div>
+      <ul class="list" id="list-notice"></ul>
+      <span class="pg" title="다음 공지"></span>
+    </section>
     <main class="days">
       <section class="day today" id="card-today" data-pager>
         <div class="day-h">
@@ -340,28 +229,13 @@ body.idle .ctrl{opacity:0;pointer-events:none}                         /* 아무
         <ul class="list" id="list-next"></ul>
       </section>
     </main>
-
-    <section class="notices" id="notices" data-pager hidden>
-      <div class="nl">공지</div>
-      <ul class="list" id="list-notice"></ul>
-      <span class="pg" title="다음 공지"></span>
-    </section>
-
     <section class="info">
       <div class="cell">
-        <h3><span class="tabs" id="mealTabs"></span><span class="when" id="mealWhen"></span><span class="sp"></span><span class="kcal" id="mealKcal"></span></h3>
-        <div class="menus">
-          <p class="menu" id="menu-lunch"></p>
-          <p class="menu" id="menu-dinner"></p>
-          <p class="none" id="mealNone" hidden>급식 정보가 없습니다</p>
-        </div>
-      </div>
-      <div class="cell">
-        <h3><span id="weekTitle">이번 주 기도</span><span class="sp"></span><span class="dv" id="dvLine" title="누르면 아침 예배 화면을 미리 봅니다"></span></h3>
+        <h3><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.4"><path d="M16 10Q9 5 2 7V26Q10 24 16 28Q22 24 30 26V7Q23 5 16 10V28"/></svg><span id="weekTitle">이번 주 기도</span><span class="sp"></span><span class="dv" id="dvLine" title="누르면 아침 예배 화면을 미리 봅니다"></span></h3>
         <div class="week" id="week"></div>
       </div>
       <div class="cell">
-        <h3>학생현황<span class="sp"></span><b id="stuTotal"></b></h3>
+        <h3><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.4"><path d="M19 10a5 5 0 1 1-10 0 5 5 0 1 1 10 0M3 27a11 9 0 0 1 22 0M23 6q7 4 0 9M26 19q4 2 4 7"/></svg>학생 현황<span class="sp"></span><b id="stuTotal"></b></h3>
         <div class="stu" id="stuRows"></div>
       </div>
     </section>
@@ -898,7 +772,7 @@ function evRow(g, bell){
   if(m && m[2].length <= 7 && tags.length) body.append(m[1] || "", el("span", "nw", m[2], tags.shift()));
   else body.append(g.text);
   for(const t of tags) body.append(t);
-  li.append(el("span", "cb", chip), body);
+  li.append(el("span", "cb", chip), " ", body);
   return li;
 }
 function paintDay(slot, d, emptyMsg){
@@ -1065,7 +939,7 @@ function applyFit(listEl, fs, noPage){
   const pages = [[]], H = listEl.clientHeight;
   let used = 0;
   for(const li of items){
-    const h = li.offsetHeight;
+    const h = parseFloat(getComputedStyle(li).height);
     if(used + h > H + 1 && pages[pages.length - 1].length){ pages.push([]); used = 0; }
     pages[pages.length - 1].push(li); used += h;
   }
@@ -1084,18 +958,6 @@ function nextPage(listEl){
   p.t = Date.now(); p.i = (p.i + 1) % p.pages.length;
   showPage(listEl, p);
 }
-function fitList(listEl, max, min, noPage){
-  const s = bestSize(listEl, max, min);
-  applyFit(listEl, s == null ? max : s, noPage);
-}
-/* 오늘은 칸이 넓은 만큼 크게, 내일은 그보다 작게. 내일이 오늘보다 커지지는 않는다. */
-function fitDays(){
-  const a = $("#list-today"), b = $("#list-next");
-  const sa = bestSize(a, 68, 38), sb = bestSize(b, 52, 33);
-  const fa = sa == null ? 68 : sa;
-  applyFit(a, fa);
-  applyFit(b, Math.min(sb == null ? 52 : sb, fa));
-}
 function fitWidth(node, max, min){
   node.style.fontSize = max + "px";
   if(node.scrollWidth <= node.clientWidth + 1) return;
@@ -1105,45 +967,71 @@ function fitWidth(node, max, min){
   while(hi - lo > 1){ const mid = (lo + hi) >> 1; node.style.fontSize = mid + "px"; if(node.scrollWidth > node.clientWidth + 1) hi = mid; else lo = mid; }
   node.style.fontSize = lo + "px";
 }
-/* 여러 글자를 한 줄씩 맞춘 뒤, 그중 가장 작은 크기로 모두 통일한다 (room: 칸에 딱 붙지 않게 남기는 여백 비율) */
-function fitWidthAll(nodes, max, min, room = 1){
-  let fs = max;
-  for(const n of nodes){ fitWidth(n, max, min); fs = Math.min(fs, parseFloat(n.style.fontSize) || max); }
-  fs = Math.max(min, Math.floor(fs * room));
-  for(const n of nodes) n.style.fontSize = fs + "px";
+// 긴 공지와 성경 본문은 한 항목이 화면보다 길어도 끝까지 나누어 표시한다.
+const sources = new WeakMap();
+function paginate(list, max, min){
+  if(!list.clientHeight) return;
+  const counter = list.closest("[data-pager]").querySelector(".pg");
+  counter.textContent = "";
+  const original = sources.get(list);
+  if(original && list.firstChild === original.first) list.replaceChildren(...original.nodes);
+  sources.delete(list);
+  const fs = bestSize(list,max,min) || max;
+  list.style.setProperty("--fs",fs+"px");
+  if(list.id === "list-notice" && list.scrollHeight > list.clientHeight + 1) counter.textContent = "1 / 2";
+  const nodes = [...list.children];
+  for(const row of nodes){
+    if(row.offsetHeight <= list.clientHeight) continue;
+    const target = row.querySelector(".body") || row;
+    const chars = Array.from(target.innerText);
+    const fragment = document.createDocumentFragment();
+    let start = 0;
+    while(start < chars.length){
+      let lo = start+1, hi = chars.length;
+      const piece = row.cloneNode(true);
+      row.before(piece);
+      const body = piece.querySelector(".body") || piece;
+      while(lo < hi){
+        const mid = Math.ceil((hi+lo)/2);
+        body.textContent = chars.slice(start,mid).join("");
+        if(piece.offsetHeight <= list.clientHeight) lo = mid;
+        else hi = mid-1;
+      }
+      body.textContent = chars.slice(start,lo).join("");
+      fragment.append(piece);
+      start = lo;
+    }
+    row.replaceWith(fragment);
+    sources.set(list,{nodes,first:list.firstChild});
+  }
+  applyFit(list,fs);
 }
-function fitAll(){
-  fitList($("#list-notice"), 42, 30);          /* 공지 띠 높이가 정해져야 일정 칸 높이도 정해진다 */
-  fitDays();
-  fitList($("#menu-lunch"), 40, 21, true);     /* 식단은 쪽으로 나누지 않고 한 칸에 */
-  fitList($("#menu-dinner"), 40, 21, true);
-  fitWidthAll($$("#week .n"), 42, 20, .92);
-  fitWidth($("#dvLine"), 27, 17);
-  if($("#stage").classList.contains("worship-on")){
-    const hText = $("#w-hymn").classList.contains("has-text"), bText = $("#w-bible").classList.contains("has-text");
-    fitWidth($("#w-hymn b"), hText ? 120 : 330, 60);       /* 머리(번호)를 먼저 맞춰야 글이 들어갈 높이가 정해진다 */
-    fitWidth($("#w-bible b"), bText ? 100 : 196, 44);
-    fitList($("#w-hymn-text"), 60, 16, true);              /* 가사는 한 화면에, 본문은 넘치면 쪽으로 */
-    fitList($("#w-bible-text"), 60, 38);
+function fitMeal(){
+  const menu = $(".menu.on");
+  if(!menu || !menu.clientWidth) return;
+  for(let fs=40;fs>=16;fs--){
+    menu.style.fontSize=fs+"px";
+    if(menu.scrollHeight <= $(".menus").clientHeight) break;
   }
 }
-/* 기준은 1920 × 1080. 화면 비율에 따라 높이(900~1240)나 너비(~2560)를 늘려 칸을 채우고, 그래도 남으면 가운데에 둔다. */
-function layout(){
-  const fit = $("#fit"), stage = $("#stage");
-  const vw = fit.clientWidth, vh = fit.clientHeight;
-  if(vw <= 0 || vh <= 0) return;
-  const ratio = vw / vh;
-  const W = ratio > 1920 / 900 ? Math.min(2560, 900 * ratio) : 1920;
-  const H = ratio > 1920 / 900 ? 900 : Math.min(1240, 1920 / ratio);
-  const k = Math.min(vw / W, vh / H);
-  stage.style.width = W + "px";
-  stage.style.height = H + "px";
-  stage.style.transform = `translate(${(vw - W * k) / 2}px,${(vh - H * k) / 2}px) scale(${k})`;
-  fitAll();
-  syncFs();
+function fitAll(){
+  paginate($("#list-notice"),36,27);
+  paginate($("#list-today"),41,31);
+  paginate($("#list-next"),36,29);
+  paginate($("#w-hymn-text"),46,32);
+  paginate($("#w-bible-text"),49,32);
+  fitMeal();
+  const table = $("#stuRows");
+  table.style.fontSize=Math.min(27,Math.floor(table.clientWidth/(+table.style.getPropertyValue("--n")+2.5)/2.2))+"px";
+  if($("#dvLine").clientWidth) fitWidth($("#dvLine"),25,16);
 }
-
-/* ── 상태 줄 · 안내 층 ── */
+function layout(){
+  const scale=Math.min(innerWidth/1700,innerHeight/1080);
+  const stage=$("#stage");
+  stage.style.width=innerWidth/scale+"px";
+  stage.style.transform="translateY("+Math.max(0,(innerHeight-1080*scale)/2)+"px) scale("+scale+")";
+  fitAll();
+}
 function paintStatus(){
   const dot = $("#dot"), txt = $("#stxt"), ov = $("#overlay");
   const errs = TABS.filter(t => state.src[t.key].error);
@@ -1394,6 +1282,7 @@ function setPhase(){
   $$("#mealTabs .tab").forEach((d, i) => d.classList.toggle("on", i === rot.i && !!ph));
   const m = mealFor(state.meal), x = m && m[ph];
   $("#mealKcal").textContent = x && x.kcal ? `${x.kcal} kcal` : "";
+  fitMeal();
 }
 function rotTick(){
   if(rot.phases.length < 2 || Date.now() - rot.t < MEAL.rotate - 50) return;
@@ -1768,6 +1657,7 @@ async function downloadSetup(){
 }
 
 /* ============ 시작 ============ */
+$("#school").textContent = SCHOOL.name;
 $("#schoolCode").textContent = SCHOOL.code ? `학교코드 ${SCHOOL.code}` : "";
 $("#btnSetup").hidden = !(Q.has("setup") || !store.get(SETUP_KEY));
 if(forceWorship) $("#btnWorship").textContent = "평소 화면으로";
@@ -1809,3 +1699,4 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || /^(localho
 </script>
 </body>
 </html>
+
