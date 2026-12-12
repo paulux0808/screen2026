@@ -67,6 +67,10 @@ aside{grid-row:1/3;display:flex;flex-direction:column;background:var(--base,#102
 #period-digit{display:block;font:900 115px/.90 Arial,sans-serif;letter-spacing:0}
 #art-label{align-self:end;padding:55px 0 12px;background:linear-gradient(transparent,var(--base))}
 #board-aside[data-scene="home"] #art-label{font-size:23px;letter-spacing:.05em}
+#board-aside[data-scene="lunch"] #art-label{
+  align-self:start;padding:14px 0 54px;background:linear-gradient(var(--base),transparent);
+}
+#board-aside[data-scene="lunch"] .land::after{background:linear-gradient(transparent 94%,var(--base))}
 .meal{height:418px;padding:12px 20px 26px;display:flex;flex-direction:column}
 .meal h3{font-size:27px;white-space:nowrap;border-bottom:2px solid #ffffff48;padding-bottom:16px;gap:14px}
 .tabs{gap:10px;color:#ffffffbf}
@@ -231,16 +235,16 @@ button:hover{color:white;background:var(--blue)}
       <div class="sub"><b id="wxCond"></b><div class="meta"><span id="wxRange"></span><span class="pop" id="wxPop"></span></div></div>
     </div>
     <div class="land" id="campus" role="img" aria-label="보성여고 교정">
-      <img data-art="home" src="campus/home.webp" alt="" hidden>
-      <img data-art="1" src="campus/1.webp" alt="" hidden>
-      <img data-art="2" src="campus/2.webp" alt="" hidden>
-      <img data-art="3" src="campus/3.webp" alt="" hidden>
-      <img data-art="4" src="campus/4.webp" alt="" hidden>
-      <img data-art="5" src="campus/5.webp" alt="" hidden>
-      <img data-art="6" src="campus/6.webp" alt="" hidden>
-      <img data-art="7" src="campus/7.webp" alt="" hidden>
-      <img data-art="rest" src="campus/rest.webp" alt="" hidden>
-      <img data-art="lunch" src="campus/lunch.webp" alt="" hidden>
+      <img data-art="home" src="campus/home.webp?v=scenery-1" alt="" hidden>
+      <img data-art="1" src="campus/1.webp?v=scenery-1" alt="" hidden>
+      <img data-art="2" src="campus/2.webp?v=scenery-1" alt="" hidden>
+      <img data-art="3" src="campus/3.webp?v=scenery-1" alt="" hidden>
+      <img data-art="4" src="campus/4.webp?v=scenery-1" alt="" hidden>
+      <img data-art="5" src="campus/5.webp?v=scenery-1" alt="" hidden>
+      <img data-art="6" src="campus/6.webp?v=scenery-1" alt="" hidden>
+      <img data-art="7" src="campus/7.webp?v=scenery-1" alt="" hidden>
+      <img data-art="rest" src="campus/rest.webp?v=scenery-1" alt="" hidden>
+      <img data-art="lunch" src="campus/lunch.webp?v=scenery-1" alt="" hidden>
       <div id="period-mark" hidden><b id="period-digit"></b>교시</div>
       <div id="art-label" hidden></div>
     </div>
@@ -471,7 +475,7 @@ function bellNow(n){
   };
 }
 
-// 마스코트 장면별 제목과 왼쪽 시간·날씨·급식 영역의 색상
+// 학교 풍경별 제목과 왼쪽 시간·날씨·급식 영역의 색상
 const campusThemes = {
   home:  ["진실 · 사랑 · 거룩", "#10376e", "#2366aa", "#102e52"],
   1:     ["보성의 아침", "#085360", "#16747c", "#073c43"],
