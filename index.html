@@ -25,8 +25,8 @@ b,strong{font-weight:820}
 em,i{font-style:normal}
 #fit{position:absolute;inset:0;overflow:hidden}
 #stage{transform-origin:0 0;display:grid;grid-template-columns:19% 1fr;grid-template-rows:1fr 48px;height:1080px}
-aside{grid-row:1/3;display:flex;flex-direction:column;background:#092b69;color:white}
-.sky{background:linear-gradient(#103eac 8%,#1d62d0 58%,#78bbf6);text-align:center;padding-top:36px;display:flex;flex-direction:column;flex:1}
+aside{grid-row:1/3;display:flex;flex-direction:column;background:var(--base,#102e52);color:white}
+.sky{background:linear-gradient(var(--top),var(--sky) 53%);text-align:center;padding-top:30px;display:flex;flex-direction:column;flex:1}
 .brand,.date,.wx,.wh,.wp,.day-h,.dl,.hd-r,.night,.notices,.nl,h3,.tabs,.status,.ctrl,.bell,.head,.wcol{display:flex;align-items:center}
 .brand,.date,.wx{justify-content:center;gap:13px}
 .brand{font-size:27px;letter-spacing:.025em}
@@ -34,18 +34,18 @@ aside{grid-row:1/3;display:flex;flex-direction:column;background:#092b69;color:w
 .clock{font:700 118px/1.14 Arial,sans-serif;letter-spacing:-.065em;padding-right:10px;margin-top:24px}
 .clock .c{font-size:.84em;vertical-align:9%;margin:0 .045em}
 .date{font-size:32px;font-weight:750}
-.wx{margin:32px 0 8px}
+.wx{margin:22px 0 5px}
 .wxi{width:58px}
 #wxNow{font:700 46px Arial}
 .sub{text-align:left;font-size:27px}
 .meta{display:flex;gap:10px;font-size:19px;color:#f1f8ff}
 .land{width:100%;flex:1;display:block}
-.meal{height:462px;padding:12px 20px 26px;display:flex;flex-direction:column}
-.meal h3{font-size:27px;white-space:nowrap;border-bottom:2px solid #42609a;padding-bottom:16px;gap:14px}
-.tabs{gap:10px;color:#abc2e9}
+.meal{height:418px;padding:12px 20px 26px;display:flex;flex-direction:column}
+.meal h3{font-size:27px;white-space:nowrap;border-bottom:2px solid #ffffff48;padding-bottom:16px;gap:14px}
+.tabs{gap:10px;color:#ffffffbf}
 .tab{cursor:pointer}
 .tab.on{color:#ffda70}
-.when,.kcal{font-size:20px;color:#dbeaff}
+.when,.kcal{font-size:20px;color:#fff7ef}
 .sp{flex:1}
 .menus{flex:1;display:grid;align-items:center;text-align:center;overflow:hidden}
 .menu,.none{line-height:1.48;overflow-wrap:anywhere;word-break:keep-all}
@@ -128,7 +128,7 @@ button:hover{color:white;background:var(--blue)}
 .notices .pg{flex:none;width:106px;text-align:center}
 
 .head:has(#bells[hidden]):has(#nowPill[hidden]){display:none}
-.worship-on .land{flex:none;height:230px;margin-top:auto}
+.worship-on .land{flex:none;height:300px;margin-top:auto}
 .worship-on .sky{padding-top:180px}
 .days{grid-template-columns:1fr;gap:16px;grid-template-rows:1fr auto}
 .day{flex-direction:row;min-height:0}
@@ -196,7 +196,7 @@ button:hover{color:white;background:var(--blue)}
 
 <div id="fit">
 <div id="stage">
-<aside><div class="sky"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.4"><path d="M16 2V16M11 7H21M2 12V25L16 30L30 25V12L16 18Z M16 18V30M6 18L12 21M26 18L20 21"/></svg><span id="school"></span></div>    <div class="clock" aria-label="현재 시각"><span id="hh">--</span><span class="c">:</span><span id="mm">--</span></div>
+<aside id="board-aside"><div class="sky"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.4"><path d="M16 2V16M11 7H21M2 12V25L16 30L30 25V12L16 18Z M16 18V30M6 18L12 21M26 18L20 21"/></svg><span id="school"></span></div>    <div class="clock" aria-label="현재 시각"><span id="hh">--</span><span class="c">:</span><span id="mm">--</span></div>
     <div class="date-wrap">
       <div class="date"><span id="dmd">-</span><span class="wd" id="dwd"></span></div>
 </div>    <div class="wx" id="wx" hidden>
@@ -204,22 +204,235 @@ button:hover{color:white;background:var(--blue)}
       <b class="now" id="wxNow"></b>
       <div class="sub"><b id="wxCond"></b><div class="meta"><span id="wxRange"></span><span class="pop" id="wxPop"></span></div></div>
     </div>
-<svg class="land" viewBox="0 0 432 225" preserveAspectRatio="none" aria-hidden="true">
-  <circle cx="123" cy="108" r="54" fill="#ffe087"/>
-  <g stroke="white" fill="none" stroke-width="3" stroke-linecap="round">
-    <path d="M48 42q10 0 14 8 5-9 14-9M84 23q7 0 10 6 4-7 11-7"/>
-    <path opacity=".65" d="M0 95h84m-55 10h94m228-36h81m-45-9h27"/>
+<svg class="land" id="campus" viewBox="0 0 360 290" preserveAspectRatio="xMidYMax meet" role="img" aria-label="보성여고 교정">
+  <defs>
+    <linearGradient id="air" x2="0" y2="1">
+      <stop stop-color="var(--sky)" stop-opacity="0"/>
+      <stop offset=".72" stop-color="var(--horizon)"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".4" y2="1">
+      <stop stop-color="#37577a"/><stop offset="1" stop-color="#93bed0"/>
+    </linearGradient>
+    <pattern id="windows" width="27" height="20" patternUnits="userSpaceOnUse">
+      <path fill="#fff6df" d="M0 0h27v20H0z"/>
+      <path fill="url(#glass)" d="M3 4h21v10H3z"/>
+      <path stroke="#fffcf1" stroke-width="1.2" d="M10 4v10m7-10v10M3 7h21"/>
+      <path stroke="#d5c8b6" stroke-width="2" d="M0 1h27M1 0v20"/>
+    </pattern>
+    <pattern id="east-glass" width="32" height="17" patternUnits="userSpaceOnUse">
+      <path fill="#a3c3d2" d="M0 0h32v17H0z"/>
+      <path fill="#3e5674" stroke="#eef5ee" d="M4 3h25v9H4z"/>
+      <path stroke="#fff" d="M10 3v9m6-9v9m6-9v9M4 6h25M1 0v17"/>
+      <path stroke="#597998" d="M0 15h32"/>
+    </pattern>
+    <g id="school-tree">
+      <path stroke="#655046" stroke-width="3" d="M0 1v20"/>
+      <path fill="#154943" d="M-14 3Q-15-8-6-9Q3-17 11-6Q19 6 8 8H-9Z"/>
+      <path fill="#508457" d="M-13 1Q-10-12 1-11Q10-10 11-6Q0-8-2-2Z"/>
+    </g>
+    <g id="school-front">
+      <path fill="#46678a" d="M0 202h360v74H0z"/>
+      <path fill="#e8d6b6" d="M0 213h360v53H0z"/>
+      <path fill="#3086c2" d="M0 236h360v48H0z"/>
+      <path fill="#26508c" d="M0 236h90l-28 50H0zm228 0h79l53 39v10h-68Z"/>
+      <path stroke="#ffe28a" stroke-width="1.6" fill="none" d="M91 235l-29 51m166-51 66 51M0 236h360"/>
+      <ellipse cx="283" cy="257" rx="40" ry="12" fill="none" stroke="#fff" opacity=".85"/>
+      <path fill="#faf1dc" d="M0 112l183 20v-12h28v14h30v70H0Z"/>
+      <path fill="url(#windows)" d="M-2 120l183 14v65H-2Z"/>
+      <path fill="#18a4c8" d="M-3 107q4-9 15-7l157 19q9 1 14 12L0 112Z"/>
+      <path d="M0 111l181 19" stroke="#a1edec" stroke-width="2"/>
+      <path fill="#fffbea" d="M178 118l6-5h28v83h-34Z"/>
+      <path fill="url(#windows)" d="M211 138h27v60h-27Z"/>
+      <path fill="#536984" d="M186 121h19v5h-19zm0 18h19v6h-19zm0 22h19v13h-19zm-3 26h27v16h-27Z"/>
+      <circle cx="195" cy="132" r="4.6" fill="#2462a0"/><circle cx="195" cy="132" r="2.5" fill="#fefdf1"/>
+      <text x="195" y="154" fill="#192e46" font-size="6" font-weight="900" text-anchor="middle">보성여자고등학교</text>
+      <path fill="#b29a79" d="M174 182h43v5h-43zm4 5h4v16h-4zm31 0h4v16h-4Z"/>
+      <path fill="url(#east-glass)" d="M246 118q0-11 14-11l100-6v102H246Z"/>
+      <path fill="#deefed" d="M245 116q0-10 14-11l101-6v5l-105 6-6 7zm22-12h3v96h-3zm44-4h4v100h-4Z"/>
+      <path stroke="#b29e83" stroke-width="5" d="M0 209h360"/>
+      <path fill="#eee1cb" d="M180 201h34l10 16h-55Z"/>
+      <path stroke="#bfad93" d="M179 205h37m-40 4h43m-46 4h48"/>
+      <use href="#school-tree" x="9" y="188"/><use href="#school-tree" x="34" y="186"/>
+      <use href="#school-tree" x="62" y="187"/><use href="#school-tree" x="86" y="187"/>
+      <use href="#school-tree" x="111" y="187"/><use href="#school-tree" x="137" y="185"/>
+      <use href="#school-tree" x="159" y="187"/><use href="#school-tree" x="235" y="189"/>
+      <use href="#school-tree" x="261" y="187"/><use href="#school-tree" x="289" y="186"/>
+      <use href="#school-tree" x="319" y="189"/><use href="#school-tree" x="350" y="188"/>
+    </g>
+    <g id="blossom">
+      <path fill="currentColor" d="M0 0C-19 7-18-12-4-5C-11-19 9-20 4-5C18-14 20 5 5 3C14 17-6 19 0 0Z"/>
+      <circle r="2.7" fill="#ffdf8e"/>
+    </g>
+    <g id="lilacs">
+      <path d="M1 96Q6 53 0 0" stroke="#225b47" stroke-width="5" fill="none"/>
+      <path d="M3 80Q-37 87-43 49Q-13 43 3 80M6 67Q9 32 48 35Q34 69 6 67" fill="#43885e"/>
+      <path d="M-42 50 1 78M7 65l40-29" stroke="#9fc77d" stroke-width="2"/>
+      <g color="#ad7ddd"><use href="#blossom" x="-15" y="27"/><use href="#blossom" x="10" y="29"/><use href="#blossom" x="20" y="17"/><use href="#blossom" x="2" y="-13"/></g>
+      <g color="#e5c3ff"><use href="#blossom" x="-10" y="6"/><use href="#blossom" x="7" y="6"/><use href="#blossom" x="-25" y="16"/><use href="#blossom" x="-7" y="39"/></g>
+      <g color="#fff1ff"><use href="#blossom" x="-2" y="22"/><use href="#blossom" x="18" y="37"/></g>
+    </g>
+    <!-- 라일락을 단 전광판 전용 아기 새 -->
+    <g id="bird">
+      <path d="M-49 52Q-52 29-41 12C-69-51-15-70 8-60C44-61 61-24 46 11Q63 39 47 55Z" fill="#fff8e6" stroke="#593f43" stroke-width="3"/>
+      <path d="M-39 17Q-1 34 39 17L20 44 0 34-20 44Z" fill="#156754"/>
+      <path d="M-12 34 0 28 12 34 0 40Z" fill="#f7c05c"/>
+      <ellipse cx="-32" cy="0" rx="10" ry="5" fill="#ffb5a0"/><ellipse cx="32" cy="0" rx="10" ry="5" fill="#ffb5a0"/>
+      <path d="M-8-1Q0-10 8-1Q1 10-8-1" fill="#ffae42" stroke="#b96f2a" stroke-width="1.5"/>
+      <path d="M18-53Q13-78 33-74Q34-58 18-53" fill="#81b355"/>
+      <use href="#blossom" x="35" y="-50" color="#ae79db"/><use href="#blossom" x="18" y="-55" color="#dfb7ff"/>
+    </g>
+    <g id="eyes" fill="#392f41">
+      <ellipse cx="-19" cy="-12" rx="4" ry="6"/><ellipse cx="19" cy="-12" rx="4" ry="6"/>
+      <path stroke="white" stroke-width="2" d="M-20-14v2m38-2v2"/>
+    </g>
+    <path id="sleep" d="M-27-11q7 8 15 0m24 0q8 8 15 0" stroke="#513d46" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </defs>
+  <path fill="url(#air)" d="M0 0h360v290H0Z"/>
+  <g opacity=".62" stroke="#fff" fill="none" stroke-linecap="round">
+    <path d="M0 76h42m-26-6h44m223-22h77m-53-7h26M10 146h87" stroke-width="2"/>
+    <path d="M173 38q6-2 11 5 5-7 11-5m7-10q5-2 8 3 3-5 8-3" stroke-width="2.4"/>
   </g>
-  <path fill="#6297e8" d="M0 113l56 10 45-7 98 25 129-18 104-29v131H0"/>
-  <path fill="#316bcb" d="M0 128q73 5 160 37l144-45 128 23v82H0"/>
-  <g fill="#174ca8">
-    <path d="M302 110l4-57h6l4 57zm-3-58-4-12h28l-4 12zm4-15 2-6h8l2 6z"/>
-    <path stroke="#174ca8" stroke-width="2.5" d="M309 0v45"/>
-    <path d="M0 198Q100 188 183 144T309 102Q362 102 432 146V225H0"/>
+  <path fill="var(--shade)" opacity=".45" d="M0 180Q72 121 146 160T290 148L360 128V290H0Z"/>
+  <path fill="var(--shade)" d="M0 210Q96 179 171 194T360 173V290H0Z"/>
+  <g id="period-mark" fill="#fffdf2" hidden>
+    <text id="period-digit" x="82" y="157" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="178"></text>
+    <text x="130" y="149" font-size="26" font-weight="800">교시</text>
   </g>
-  <path fill="#103f8f" d="M0 143q53-20 177 20t255-16v78H0"/>
-  <path fill="#092b69" d="M0 159q115 58 244 23t188-23v66H0"/>
+  <g data-art="home">
+    <circle cx="237" cy="81" r="45" fill="#ffdd94"/>
+    <path d="M0 127Q83 104 140 100T245 120L360 109V190H0Z" fill="#59869c"/>
+    <g transform="translate(150 4)">
+      <path d="M-4 106-2 49H3L6 106" fill="#e8ded2"/>
+      <path d="M-10 41H11L8 53H-7Z" fill="#fff7e1"/>
+      <path d="M-10 42h21v6h-21z" fill="#344c6b"/>
+      <path d="M-7 39h15L4 35h-7Z" fill="#e0dbce"/>
+      <path d="M0 37V2" stroke="#fff" stroke-width="2.8"/>
+      <path d="M0 34V3" stroke="#de6454" stroke-dasharray="5 5" stroke-width="3"/>
+      <circle r="2" fill="#ffe58e"/>
+    </g>
+    <use href="#school-front"/>
+  </g>
+  <g data-art="1" hidden>
+
+    <g transform="translate(264 129) scale(1.02)">
+      <use href="#bird"/><use href="#eyes"/>
+      <path d="M-43 12Q-64-27-80-9T-46 36" fill="#fff8e6" stroke="#593f43" stroke-width="3"/>
+      <path d="M-89-31l9 7m2-20 6 11" stroke="#ffda7e" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <use href="#school-front" transform="translate(0 105) scale(1 .62)"/>
+  </g>
+  <g data-art="2" hidden>
+    <use href="#lilacs" transform="translate(238 80) rotate(-18) scale(1.65)"/>
+    <use href="#lilacs" transform="translate(310 131) rotate(27) scale(1.38)"/>
+    <use href="#lilacs" transform="translate(209 179) rotate(-35) scale(1.2)"/>
+    <use href="#lilacs" transform="translate(8 225) rotate(-27) scale(1.2)"/>
+    <use href="#blossom" x="147" y="60" color="#edccff"/>
+    <use href="#blossom" x="103" y="199" color="#efdcff"/>
+  </g>
+  <g data-art="3" hidden>
+    <g transform="translate(264 130) scale(1.2)">
+      <use href="#bird"/><use href="#eyes"/>
+      <g fill="#b2f9ff" fill-opacity=".26" stroke="#285069" stroke-width="3">
+        <circle cx="-20" cy="-12" r="17"/><circle cx="20" cy="-12" r="17"/>
+        <path d="M-3-12h6M-49-19l12 6m74 0 12-6"/>
+      </g>
+    </g>
+    <path fill="#c98958" d="M0 201h360v52H0Z"/>
+    <path d="M102 189h88v20h-88zm-19 22h120v20H83Z" fill="#fae1a4" stroke="#15555e" stroke-width="4"/>
+    <path d="M219 155h29m-24 0v25l-27 43q-4 8 6 8h59q10 0 5-9l-25-42v-25" fill="#ddffff" fill-opacity=".65" stroke="white" stroke-width="4"/>
+    <path d="M216 201q9-7 34 0l14 26h-63Z" fill="#20bbaa"/>
+    <g fill="#abffe2"><circle cx="234" cy="211" r="5"/><circle cx="227" cy="193" r="3"/><circle cx="235" cy="170" r="4"/><circle cx="213" cy="146" r="6"/></g>
+    <path d="M289 179h40v52h-40Z" fill="#def9ff" stroke="white" stroke-width="3"/>
+    <path fill="#ee9479" d="M291 202h36v27h-36Z"/>
+    <path stroke="white" stroke-width="2" d="M292 191h10m-10 10h7m-7 10h10"/>
+  </g>
+  <g data-art="4" hidden>
+    <path fill="#348ccd" d="M0 182h360v88H0Z"/>
+    <path d="M0 195h360M24 249l83-67m177 0 68 59" stroke="#ffdc7a" stroke-width="3" fill="none"/>
+    <ellipse cx="178" cy="225" rx="72" ry="16" fill="none" stroke="#fff" stroke-width="2"/>
+    <path d="M303 213V64" stroke="#d8e3ea" stroke-width="8"/>
+    <rect x="240" y="36" width="99" height="66" rx="4" fill="#f6f6eb" stroke="#345275" stroke-width="4"/>
+    <path d="M270 93V67h39v26Z" fill="none" stroke="#d25745" stroke-width="3"/>
+    <path d="M252 97l10 37h31l10-37m-42 0 10 37m22-37-10 37m-26-23h42m-40 12h37" fill="none" stroke="#fff" stroke-width="2"/>
+    <path d="M248 96h59" stroke="#ec6543" stroke-width="6"/>
+    <g transform="translate(206 198) rotate(-17) scale(.89)" stroke="#6c372f" stroke-width="3.4">
+      <circle r="45" fill="#ff984a"/>
+      <path d="M-45 0h90M0-45v90M-32-32q42 30 0 64m64-64q-42 30 0 64" fill="none"/>
+    </g>
+  </g>
+  <g data-art="5" hidden transform="translate(17 0)">
+    <circle cx="257" cy="101" r="60" fill="#ffe3a1"/>
+    <path d="M310 260Q219 231 252 178T257 92M246 186q23-46 64-48M254 171q-18-32-57-34" fill="none" stroke="#573c35" stroke-width="13"/>
+    <path d="M311 260Q227 230 256 179T261 99" fill="none" stroke="#ae7052" stroke-width="4"/>
+    <g fill="#12483e">
+      <path d="M180 94q-5-21 20-24 4-29 36-25 12-25 42-11 28-7 37 14 26-2 31 23-8 25-48 13-6 19-49 10-30 16-69 0Z"/>
+      <path d="M166 133q1-17 19-17 16-20 34-7 30-6 31 15 3 19-34 17-42 9-50-8Zm101 0q6-23 26-22 17-20 34-6 33-3 33 28-28 12-53 3-30 9-40-3Z"/>
+    </g>
+    <path d="M189 78q15-16 26-11 9-25 32-15 24-29 55-7-41-3-54 20-19-5-28 5Zm-12 48q20-21 45-11l-28 5Zm107-5q25-23 51-9Z" fill="#7aa863"/>
+    <use href="#lilacs" transform="translate(32 233) rotate(-31)"/>
+  </g>
+  <g data-art="6" hidden>
+    <g transform="translate(248 138) scale(1.12)">
+      <use href="#bird"/><use href="#sleep"/>
+      <ellipse cy="4" rx="6" ry="8" fill="#b45435"/>
+    </g>
+    <path d="M248 205q-34-26-78-18v46q40-6 78 14 35-20 78-14v-46q-44-8-78 18Z" fill="#fff6d9" stroke="#653956" stroke-width="4"/>
+    <path d="M248 205v40m-64-45 49 10m-49 0 49 10m32-10 49-10m-49 20 49-10" stroke="#9e7482" stroke-width="2"/>
+    <g fill="#ffdc87">
+      <path d="M173 83V48l30-8v35a9 7-15 1 1-5-6V52l-20 6v25a9 7-15 1 1-5-6Z"/>
+      <path d="M322 143v-38q22 5 18 19l-13-8v29a10 8 0 1 1-5-8Z"/>
+    </g>
+  </g>
+  <g data-art="7" hidden>
+    <g stroke="#ffdf9a" stroke-width="2">
+      <path d="M266 27v140M225 69h82" stroke-width="17" opacity=".22"/>
+      <path d="M266 27v140M225 69h82" stroke="#fff3bb" stroke-width="9"/>
+      <path d="m212 31 13 12m83 53 15 11m-108-9-12 10m105-67 11-10"/>
+    </g>
+    <path d="M36 178q77-10 144 26 67-36 144-26v53q-80-8-144 20-64-28-144-20Z" fill="#673e54" stroke="#422e58" stroke-width="3"/>
+    <path d="M46 168q77-10 134 31 57-41 134-31v53q-70-8-134 22-64-30-134-22Z" fill="#ffebc5"/>
+    <path d="M54 159q74-5 126 40 52-45 126-40v52q-62-5-126 32-64-37-126-32Z" fill="#fff7e2"/>
+    <path d="M180 199v43m-108-64q51 2 90 29m-90-17q51 2 90 29m36-12q39-27 90-29m-90 41q39-27 90-29" stroke="#c6a290" stroke-width="2" fill="none"/>
+    <path d="M216 198v44l8-7 8 5v-48Z" fill="#d8524b"/>
+  </g>
+  <g data-art="rest" hidden>
+    <path fill="#ffe8bd" d="M25 239V121q0-29 26-29h256q28 0 28 29v118Z"/>
+    <rect x="36" y="104" width="288" height="125" rx="20" fill="#da895f"/>
+    <path d="M57 132q27-16 67-8l-8 82H55Z" fill="#f9cf87"/>
+    <g transform="translate(179 135) rotate(16) scale(1.32)">
+      <use href="#bird"/><use href="#sleep"/>
+    </g>
+    <path d="M28 223q55-87 148-38 74-46 157 15v66H28Z" fill="#88c8ae"/>
+    <path d="M48 233q68-74 133-24 84-52 138 12" stroke="#d1efcd" stroke-width="9" fill="none"/>
+    <path d="M257 77h17l-17 17h17m10-59h26l-26 26h26" fill="none" stroke="#fff8cc" stroke-linejoin="round" stroke-width="5"/>
+  </g>
+  <g data-art="lunch" hidden>
+    <g transform="translate(180 113) scale(1.38)">
+      <use href="#bird"/><use href="#eyes"/>
+      <path d="M-6 2q6 14 12 0" fill="#9b492e"/>
+    </g>
+    <path d="M85 169 163 125" stroke="#425465" stroke-width="10" stroke-linecap="round"/>
+    <path d="M85 169 163 125" stroke="#d6e4e7" stroke-width="6" stroke-linecap="round"/>
+    <path d="M143 120q20-16 40-3l-3 10q-20 9-37-7" fill="#edf3f1" stroke="#526977" stroke-width="2"/>
+    <path d="M148 119q0-8 7-6 3-8 10-4 9-4 13 8Z" fill="#fff" stroke="#d7c5a4" stroke-width="1.5"/>
+    <path d="M119 180q-45-32-14-40 29-7 33 31" stroke="#593f43" fill="#fff8e6" stroke-width="4"/>
+    <path d="M0 190h360v77H0Z" fill="#bb7651"/>
+    <rect x="44" y="174" width="272" height="77" rx="19" fill="#cbdadf" stroke="#f3f6e9" stroke-width="5"/>
+    <g stroke="#576670" stroke-width="3">
+      <ellipse cx="117" cy="210" rx="53" ry="27" fill="#f8f9f6"/>
+      <path d="M72 208q-2-20 14-21 8-14 26-8 19-14 30 4 17 0 19 25-35 23-89 0Z" fill="#fffdf6"/>
+      <ellipse cx="245" cy="211" rx="49" ry="24" fill="#edaa50"/>
+
+
+    </g>
+    <path d="M220 208l14-5 5 10-15 4m27-11 14 4-5 10-14-5" fill="#fff1bd"/>
+    <path d="M230 194l12 5m21 4 13-6m-29 23 6 3" stroke="#548057" stroke-width="4"/>
+    <path d="M246 173q-10-10 0-21t0-21m23 42q-10-11 0-20" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>
+  </g>
+  <path fill="var(--base)" d="M0 244Q94 232 180 248T360 239V291H0Z"/>
+  <text id="art-label" x="180" y="279" fill="white" text-anchor="middle" font-size="21" font-weight="750"></text>
 </svg>
+
 </div><section class="meal">        <h3><span class="when" id="mealWhen"></span><span class="tabs" id="mealTabs"></span><span class="sp"></span><span class="kcal" id="mealKcal"></span></h3>
         <div class="menus">
           <p class="menu" id="menu-lunch"></p>
@@ -443,6 +656,44 @@ function bellNow(n){
     done:Math.max(0, ...BELL.filter(x => x.no && m >= x.b).map(x => x.no)),
     show:m >= toMin(BELLS.from) && m < BELL[BELL.length - 1].b
   };
+}
+
+// 보성여고 전광판 그림. 색상 순서는 상단, 하늘, 수평선, 그림자, 급식 영역.
+const campusThemes = {
+  home:  ["진실 · 사랑 · 거룩", "#10376e", "#2366aa", "#ffdba2", "#375878", "#102e52"],
+  1:     ["보성의 아침", "#085360", "#16747c", "#ade2c2", "#215955", "#073c43"],
+  2:     ["교화 · 라일락", "#443573", "#7452a1", "#edbadb", "#735184", "#392858"],
+  3:     ["융합 탐구", "#15367d", "#205bb2", "#74cce6", "#214984", "#112d60"],
+  4:     ["푸른 운동장", "#7a3425", "#ab4a26", "#ffbd6f", "#bc6441", "#532d27"],
+  5:     ["교목 · 소나무", "#153e3a", "#306946", "#bad478", "#315b41", "#12382e"],
+  6:     ["보성의 찬양", "#6a2045", "#a03763", "#f4a29c", "#773e62", "#501f3b"],
+  7:     ["진실 · 사랑 · 거룩", "#242650", "#514480", "#f99a77", "#654262", "#26203e"],
+  rest:  ["쉬는 시간", "#16465e", "#317186", "#a4d6cd", "#497f82", "#193c4c"],
+  lunch: ["점심시간", "#853724", "#9b5420", "#ffca81", "#ab6b3a", "#503225"]
+};
+
+function paintCampus(bell, worship){
+  let key = "home";
+  if(bell && !worship){
+    if(bell.no >= 1 && bell.no <= 7) key = String(bell.no);
+    else if(bell.cur >= 0 && BELL[bell.cur].name.includes("점심")) key = "lunch";
+    else if(bell.done > 0 && bell.soon >= 0) key = "rest";
+  }
+  const aside = $("#board-aside");
+  if(aside.dataset.scene === key) return;
+  aside.dataset.scene = key;
+  const [label, ...palette] = campusThemes[key];
+  ["--top","--sky","--horizon","--shade","--base"].forEach((name,i) => {
+    aside.style.setProperty(name, palette[i]);
+  });
+  for(const group of $$("[data-art]",aside)){
+    group.toggleAttribute("hidden",group.dataset.art !== key);
+  }
+  const digit = /^[1-7]$/.test(key) ? key : "";
+  $("#period-mark").toggleAttribute("hidden", !digit);
+  $("#period-digit").textContent = digit;
+  $("#art-label").textContent = label;
+  $("#campus").setAttribute("aria-label", digit ? digit + "교시 · " + label : label);
 }
 
 /* ============ 시트 읽기 (gviz JSONP) ============ */
@@ -1502,6 +1753,7 @@ function tickBody(){
   wd.className = "wd" + (dow === 6 ? " sat" : dow === 0 ? " sun" : "");
   paintNowPill(n);
   const wOn = worshipNow(n), ms = mealStage(n), bn = bellNow(n), bk = bn ? `${bn.no}/${bn.done}` : "";
+  paintCampus(bn, wOn);
   const bellsMoved = paintBells(n);
   if(n.key !== dayKey || wOn !== lastWorship || ms !== lastMeal || bk !== lastBell){
     const newDay = n.key !== dayKey, mealTurn = lastMeal != null && ms !== lastMeal;      /* 끼니 때가 지나면 다음 급식을 받아 온다 */
