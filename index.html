@@ -232,7 +232,7 @@ button:hover{color:var(--on-blue);background:var(--blue)}
 <div id="stage">
 <aside id="board-aside"><div class="sky"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.4"><path d="M16 2V16M11 7H21M2 12V25L16 30L30 25V12L16 18Z M16 18V30M6 18L12 21M26 18L20 21"/></svg><span id="school"></span></div>    <div class="clock" aria-label="현재 시각"><span id="hh">--</span><span class="c">:</span><span id="mm">--</span></div>
     <div class="date-wrap">
-      <div class="date"><span id="dmd">-</span><span class="wd" id="dwd"></span></div>
+      <div class="date"><span id="dmd">-</span><span id="dwd"></span></div>
 </div>    <div class="wx" id="wx" hidden>
       <svg class="wxi" viewBox="0 0 64 64" aria-hidden="true"><use id="wxUse" href="#wx-sun"/></svg>
       <b class="now" id="wxNow"></b>
@@ -948,7 +948,6 @@ function paintDay(slot, d, emptyMsg){
   if(d.night){
     const off = /미\s*운영/.test(d.night);
     nb.hidden = false;
-    nb.classList.toggle("off", off);
     $("i", nb).textContent = off ? "" : "자습감독";
     $("b", nb).textContent = off ? "자습 미운영" : d.night;
   }else nb.hidden = true;
@@ -981,34 +980,32 @@ function paintWorship(w){
     $("b", c).textContent = value;
     c.classList.toggle("has-text", has);
     fillText($(id + "-text"), has ? items : [], numbered);
-    return has;
   };
   const hymn = hymnText(w.hymn);
-  const a = col("#w-hymn", hymn, w.lyrics, true), b = col("#w-bible", w.bible, w.verses, w.verses.length > 1);
+  col("#w-hymn", hymn, w.lyrics, true);
+  col("#w-bible", w.bible, w.verses, w.verses.length > 1);
   $("#wBody").classList.toggle("one", !hymn || !w.bible);
-  $("#wBody").classList.toggle("txt", a || b);
   const pr = $("#wPray"); pr.hidden = !w.name; $("strong", pr).textContent = w.name;
   return true;
 }
 /* 머리의 '지금' 배지 */
 function paintNowPill(n){
-  let text = "", live = false;
-  if(worshipNow(n)){ text = "아침 예배 시간"; live = true; }
+  let text = "";
+  if(worshipNow(n)) text = "아침 예배 시간";
   else{
     const b = bellNow(n);
     if(b && b.cur >= 0){
       const x = BELL[b.cur];
-      text = `${x.name}${x.no ? " 수업 중" : "시간"} · ${x.b - b.m}분 남음`; live = true;
+      text = `${x.name}${x.no ? " 수업 중" : "시간"} · ${x.b - b.m}분 남음`;
     }else if(b && b.soon >= 0 && BELL[b.soon].a - b.m <= 40){
       const x = BELL[b.soon];
       text = `${b.m < BELL[0].a ? "등교" : "쉬는 시간"} · ${x.name} ${x.a - b.m}분 전`;
     }else if(b && b.m >= BELL[BELL.length - 1].b && b.m < 21 * 60) text = "방과후 시간";
   }
-  if(!changed("nowPill", [text, live])) return;
+  if(!changed("nowPill", [text])) return;
   const pill = $("#nowPill");
   pill.hidden = !text;
   pill.textContent = text;
-  pill.classList.toggle("live", live);
 }
 /* 일과 줄. 보이고 안 보이는 것이 바뀌면 true (일정 칸 높이가 달라지므로 글자를 다시 맞춰야 한다) */
 function paintBells(n){
@@ -1045,7 +1042,7 @@ function paintDevotion(p){
 function paintWeek(w, title){
   if(!changed("week", [w, title])) return false;
   $("#weekTitle").textContent = title;
-  $("#week").replaceChildren(...w.map(x => el("div", "wk " + x.st, el("span", "d", `${x.wd} ${x.md}`), el("span", "n" + (x.name ? "" : " nil"), x.name || "—"))));
+  $("#week").replaceChildren(...w.map(x => el("div", "wk " + x.st, el("span", "d", `${x.wd} ${x.md}`), el("span", "n", x.name || "—"))));
   return true;
 }
 /* 학년 × 반 표: 반 번호 칸이 학년마다 같은 자리에 온다 */
@@ -1094,7 +1091,6 @@ function applyFit(listEl, fs, noPage){
   const holder = listEl.closest("[data-pager]");
   const pg = holder && $(".pg", holder);
   if(pg) pg.textContent = "";
-  listEl.classList.remove("flip");
   if(listEl.clientHeight < 40) return;
   listEl.style.setProperty("--fs", fs + "px");
   if(noPage || listEl.scrollHeight <= listEl.clientHeight + 1) return;
@@ -1108,18 +1104,17 @@ function applyFit(listEl, fs, noPage){
   }
   const p = { pages, i:0, pg, every:+listEl.dataset.every || PAGE_MS, t:Date.now() };
   pagers.set(listEl, p);
-  showPage(listEl, p);
+  showPage(p);
 }
-function showPage(listEl, p){
+function showPage(p){
   p.pages.forEach((arr, i) => arr.forEach(li => { li.hidden = i !== p.i; }));
   if(p.pg) p.pg.textContent = `${p.i + 1} / ${p.pages.length}`;
-  listEl.classList.remove("flip"); void listEl.offsetWidth; listEl.classList.add("flip");
 }
 function nextPage(listEl){
   const p = pagers.get(listEl);
   if(!p || p.pages.length < 2) return;
   p.t = Date.now(); p.i = (p.i + 1) % p.pages.length;
-  showPage(listEl, p);
+  showPage(p);
 }
 function fitWidth(node, max, min){
   node.style.fontSize = max + "px";
@@ -1632,9 +1627,7 @@ function tickBody(){
   $("#hh").textContent = pad(n.hh);
   $("#mm").textContent = pad(n.mm);
   $("#dmd").textContent = `${n.m}월 ${n.d}일`;
-  const wd = $("#dwd");
-  wd.textContent = `${WD[dow]}요일`;
-  wd.className = "wd" + (dow === 6 ? " sat" : dow === 0 ? " sun" : "");
+  $("#dwd").textContent = `${WD[dow]}요일`;
   paintNowPill(n);
   const wOn = worshipNow(n), ms = mealStage(n), bn = bellNow(n), bk = bn ? `${bn.no}/${bn.done}` : "";
   paintCampus(bn, wOn);
@@ -1765,7 +1758,7 @@ if(document.fonts){
 }
 setInterval(() => {
   const t = Date.now();
-  for(const [l, p] of pagers) if(p.pages.length > 1 && t - p.t >= p.every - 50){ p.t = t; p.i = (p.i + 1) % p.pages.length; showPage(l, p); }
+  for(const p of pagers.values()) if(p.pages.length > 1 && t - p.t >= p.every - 50){ p.t = t; p.i = (p.i + 1) % p.pages.length; showPage(p); }
   try{ rotTick(); }catch(e){ console.error("rot", e); }
 }, 1000);
 
