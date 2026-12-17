@@ -18,14 +18,18 @@
 <style>
 *{box-sizing:border-box;margin:0;min-width:0;min-height:0}
 [hidden],.pg:empty,.hide,.menu:not(.on),#stage:not(.worship-on) .worship,.worship-on .frame,.worship-on .meal{display:none!important}
-:root{--ink:#122343;--blue:#124ecd;--muted:#506381;--line:#d1dceb;--paper:#eff4fb}
+/* 기본값은 예전 파란 테마. 실제 색은 paintTheme()이 왼쪽 바(학교 풍경) 색에 맞춰 바꾼다. */
+:root{--ink:#122343;--blue:#124ecd;--muted:#506381;--line:#d1dceb;--paper:#eff4fb;
+  --on-blue:#fff;--blue-text:#124ecd;--blue-deep:#073caf;--blue-lite:#215cda;--now-text:#0643bb;
+  --tint:#dbe6f7;--tint-bell:#dce6f5;--tint-past:#e4ebf5;--tint-now:#e1efff;--tint-soft:#edf4ff;--tint-btn:#d7e3f7;
+  --faint:#687992;--row-line:#dce4ee;--next:#f7f9fd;--toast:#081e4b;--pg-bg:#14295320;--aside-ink:#fff}
 body{background:var(--paper);color:var(--ink);font:650 24px/1.3 "Pretendard Variable",Pretendard,"Malgun Gothic","Noto Sans CJK KR",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.035em;overflow:hidden}
 body.idle{cursor:none}
 b,strong{font-weight:820}
 em,i{font-style:normal}
 #fit{position:absolute;inset:0;overflow:hidden}
 #stage{transform-origin:0 0;display:grid;grid-template-columns:19% 1fr;grid-template-rows:1fr 48px;height:1080px}
-aside{grid-row:1/3;display:flex;flex-direction:column;background:var(--base,#102e52);color:white}
+aside{grid-row:1/3;display:flex;flex-direction:column;background:var(--base,#102e52);color:var(--aside-ink,white)}
 .sky{background:linear-gradient(var(--top),var(--sky) 49%,var(--base));text-align:center;padding-top:24px;display:flex;flex-direction:column;flex:1}
 .brand,.date,.wx,.wh,.wp,.day-h,.dl,.hd-r,.night,.notices,.nl,h3,.tabs,.status,.ctrl,.bell,.head,.wcol{display:flex;align-items:center}
 .brand,.date,.wx{justify-content:center;gap:13px}
@@ -83,14 +87,14 @@ aside{grid-row:1/3;display:flex;flex-direction:column;background:var(--base,#102
 .dish{display:block}
 .frame{display:flex;flex-direction:column;gap:16px;padding:22px 28px 0}
 .head{gap:24px}
-#nowPill{font-size:28px;color:var(--blue);white-space:nowrap}
+#nowPill{font-size:28px;color:var(--blue-text);white-space:nowrap}
 #nowPill:before,.dot{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:#0a9473;margin-right:11px}
 .bells{display:flex;flex:1;gap:5px}
-.bell{flex:1!important;flex-direction:column;border-radius:12px;padding:9px 0;background:#dce6f5;font-size:25px;gap:1px}
+.bell{flex:1!important;flex-direction:column;border-radius:12px;padding:9px 0;background:var(--tint-bell);font-size:25px;gap:1px}
 .bell span{font-size:21px;font-weight:650}
-.bell.past{background:#e4ebf5;color:#687998}
-.bell.now,.bell.soon{background:var(--blue);color:white}
-.bell.now{background:linear-gradient(to right,#073caf var(--p),#215cda var(--p))}
+.bell.past{background:var(--tint-past);color:var(--faint)}
+.bell.now,.bell.soon{background:var(--blue);color:var(--on-blue)}
+.bell.now{background:linear-gradient(to right,var(--blue-deep) var(--p),var(--blue-lite) var(--p))}
 .gap{display:none}
 .notices{border-radius:16px;background:#ffdc76;padding:12px 24px;gap:22px;color:#342606;height:100px}
 .nl{gap:10px;font-size:32px;font-weight:850;padding-right:22px;border-right:2px solid #d2a83e}
@@ -99,31 +103,31 @@ aside{grid-row:1/3;display:flex;flex-direction:column;background:var(--base,#102
 .days,.info,.wb{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .days,.wb{flex:1}
 .day,.cell,.wcol{display:flex;flex-direction:column;border-radius:22px;background:white;border:1px solid var(--line);overflow:hidden}
-.day-h,.wh{justify-content:space-between;gap:14px;padding:20px 24px;background:#dbe6f7}
-.today .day-h{background:var(--blue);color:white}
+.day-h,.wh{justify-content:space-between;gap:14px;padding:20px 24px;background:var(--tint)}
+.today .day-h{background:var(--blue);color:var(--on-blue)}
 .dl,.hd-r,.night{gap:12px;white-space:nowrap}
 .dl b{font-size:40px}
 .dl span,.night i{font-size:25px;font-weight:600}
 .dl em{font-size:21px}
 .night b{font-size:29px}
-.pg{cursor:pointer;font:700 21px Arial;background:#14295320;padding:6px 10px;border-radius:8px;white-space:nowrap}
+.pg{cursor:pointer;font:700 21px Arial;background:var(--pg-bg);padding:6px 10px;border-radius:8px;white-space:nowrap}
 
 .list{padding:0;list-style:none;flex:1;overflow:hidden;font-size:var(--fs);overflow-wrap:anywhere;word-break:keep-all}
-.ev{display:flex;align-items:baseline;gap:.42em;padding:.44em 18px;font-weight:740;border-bottom:1px solid #dce4ee;line-height:1.32}
+.ev{display:flex;align-items:baseline;gap:.42em;padding:.44em 18px;font-weight:740;border-bottom:1px solid var(--row-line);line-height:1.32}
 .cb{flex:none;width:3.1em;text-align:center}
 .chip{display:block;font-size:.69em;line-height:1.65;border-radius:8px;color:hsl(var(--dh),60%,29%);background:hsl(var(--dh),65%,93%);font-weight:780}
 .chip.l5{font-size:.59em}.chip.l6{font-size:.51em}.chip.l7{font-size:.44em}
 .tg{font-size:.78em;color:var(--muted);font-weight:650;display:inline-block;margin-left:.3em}
-.cat{margin:0;color:var(--blue)}
-.ev.now{background:#e1efff;box-shadow:inset 7px 0 var(--blue);color:#0643bb}
-.ev.now .chip,.wk.now{background:var(--blue);color:white}
+.cat{margin:0;color:var(--blue-text)}
+.ev.now{background:var(--tint-now);box-shadow:inset 7px 0 var(--blue);color:var(--now-text)}
+.ev.now .chip,.wk.now{background:var(--blue);color:var(--on-blue)}
 .tg.now{color:inherit;font-weight:800}
-.ev.past,.empty{color:#687992}
+.ev.past,.empty{color:var(--faint)}
 .empty{display:grid;place-items:center;height:100%;font-size:.8em}
 .info{height:232px}
 .cell{padding:18px 22px}
 h3{font-size:31px;gap:10px}
-h3 svg,#stuTotal,.dv{color:var(--blue)}
+h3 svg,#stuTotal,.dv{color:var(--blue-text)}
 .dv{font-size:25px;cursor:pointer;white-space:nowrap}
 .week{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;flex:1;margin-top:18px}
 .wk{display:grid;place-content:center;text-align:center;gap:12px;background:var(--paper);border-radius:13px}
@@ -131,24 +135,24 @@ h3 svg,#stuTotal,.dv{color:var(--blue)}
 .stu{display:grid;grid-template-columns:1.35fr repeat(var(--n),1fr) 1.15fr;flex:1;text-align:center;font-size:26px;margin-top:6px}
 .stu>*{display:grid;place-items:center;border-top:1px solid var(--line)}
 .gh,.ch,.th{font-size:.84em;color:var(--muted);border:0}
-.stu b{color:var(--blue);background:#edf4ff}
+.stu b{color:var(--blue-text);background:var(--tint-soft)}
 .status{margin:0 34px;color:var(--muted);font-size:18px;gap:16px;white-space:nowrap}
 .dot{margin:0 -7px 0 0}.warn{background:#df9100}.err{background:#d62737}
 .stxt{overflow:hidden;text-overflow:ellipsis}
 .ctrl{gap:6px}
 .idle .ctrl{display:none}
-button{border:0;background:#d7e3f7;color:var(--ink);font:inherit;cursor:pointer;padding:5px 12px;border-radius:8px}
-button:hover{color:white;background:var(--blue)}
+button{border:0;background:var(--tint-btn);color:var(--ink);font:inherit;cursor:pointer;padding:5px 12px;border-radius:8px}
+button:hover{color:var(--on-blue);background:var(--blue)}
 .overlay,.toast{position:absolute;inset:0 0 48px 19%;display:grid;align-content:center;justify-items:center;gap:24px;background:var(--paper);padding:70px;text-align:center}
 .overlay b{font-size:48px}
-.toast{inset:auto 40px 60px auto;background:#081e4b;color:white;padding:20px;border-radius:12px;z-index:2}
+.toast{inset:auto 40px 60px auto;background:var(--toast);color:white;padding:20px;border-radius:12px;z-index:2}
 .worship-on .worship{display:flex;flex-direction:column;padding:32px 32px 0;gap:24px}
 .wh{font-size:32px;background:transparent;justify-content:flex-start}
 .wh b{font-size:54px}
-.wp{margin-left:auto;gap:18px}.wp strong{font-size:44px;color:var(--blue)}
+.wp{margin-left:auto;gap:18px}.wp strong{font-size:44px;color:var(--blue-text)}
 .wb{grid-template-columns:1fr 1fr}.wb.one{grid-template-columns:1fr}
 .wcol{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto 1fr;gap:16px;padding:30px;font-size:42px}
-.wcol i,.vn{color:var(--blue);font-weight:800}
+.wcol i,.vn{color:var(--blue-text);font-weight:800}
 .wtext{grid-column:1/-1;height:100%;line-height:1.52;font-weight:650}
 .vs{padding:.3em 0}.vn{margin-right:.45em}
 .wcol:not(.has-text){display:flex;justify-content:center;font-size:58px}
@@ -168,7 +172,7 @@ button:hover{color:white;background:var(--blue)}
 .night{gap:7px;flex-direction:row}
 .night i{font-size:20px}
 .night b{font-size:24px}
-.next{background:#f7f9fd}
+.next{background:var(--next)}
 .next .day-h{gap:10px}
 .next .dl b{font-size:34px}
 .next .dl span,.next .dl em{font-size:21px}
@@ -489,6 +493,67 @@ const campusThemes = {
   lunch: ["점심시간", "#853724", "#9b5420", "#503225"]
 };
 
+/* ============ 테마 색: 왼쪽 바(학교 풍경)의 색을 화면 전체에 입힌다 ============
+   왼쪽 바의 가운데 색(--sky)을 강조색으로 쓰고, 옅은 바탕·선·글씨색은 그 색을 흰색이나 검정에 섞어 만든다.
+   글씨가 잘 읽히도록 대비(WCAG 기준 4.5:1)를 재어, 밝은 강조색 위에는 어두운 글씨를, 어두운 색 위에는 흰 글씨를 쓴다. */
+const WHITE = [255,255,255], BLACK = [0,0,0];
+const hexRgb = h => { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+const rgbHex = c => "#" + c.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
+const blend = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);      /* a에 b를 t만큼 섞는다 */
+const luminance = c => {
+  const [r, g, b] = c.map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
+  return .2126 * r + .7152 * g + .0722 * b;
+};
+const contrastOf = (a, b) => { const x = luminance(a), y = luminance(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+/* 바탕들 위에서 글씨가 target 대비에 이를 때까지 조금씩 어둡게 한다 */
+function darkEnough(c, backs, target){
+  let out = c;
+  for(let t = .05; backs.some(bg => contrastOf(out, bg) < target) && t <= 1; t += .05) out = blend(c, BLACK, t);
+  return out;
+}
+/* 바탕들 위에서 흰 글씨와 어두운 글씨 중 더 잘 읽히는 쪽 (흰색이 4.5:1을 넘으면 흰색) */
+function inkOn(backs, dark){
+  const worst = ink => Math.min(...backs.map(bg => contrastOf(ink, bg)));
+  return worst(WHITE) >= 4.5 || worst(WHITE) >= worst(dark) ? WHITE : dark;
+}
+
+function paintTheme(top, sky, base){
+  const accent = hexRgb(sky);
+  const tint = t => blend(WHITE, accent, t);
+  const ink = blend(accent, [12,16,24], .8);
+  const paper = tint(.07), tintNow = tint(.12), tintPast = tint(.1);
+  const deep = blend(accent, BLACK, .22), lite = blend(accent, WHITE, .06);
+  const muted = darkEnough(blend([92,100,114], accent, .3), [WHITE, paper], 4.5);
+  const colors = {
+    "--blue": accent,
+    "--on-blue": inkOn([accent, deep, lite], ink),
+    "--blue-deep": deep,
+    "--blue-lite": lite,
+    "--blue-text": darkEnough(accent, [WHITE, paper, tint(.07)], 4.5),
+    "--now-text": darkEnough(blend(accent, BLACK, .2), [tintNow], 4.5),
+    "--ink": ink,
+    "--muted": muted,
+    "--faint": darkEnough(blend(muted, WHITE, .2), [WHITE, tintPast], 3.5),
+    "--paper": paper,
+    "--line": tint(.19),
+    "--row-line": tint(.14),
+    "--tint": tint(.16),
+    "--tint-bell": tint(.15),
+    "--tint-past": tintPast,
+    "--tint-now": tintNow,
+    "--tint-soft": tint(.07),
+    "--tint-btn": tint(.17),
+    "--next": tint(.03),
+    "--toast": blend(accent, BLACK, .6),
+    "--aside-ink": inkOn([top, sky, base].map(hexRgb), [16,20,28])
+  };
+  const root = document.documentElement.style;
+  for(const [name, c] of Object.entries(colors)) root.setProperty(name, rgbHex(c));
+  root.setProperty("--pg-bg", rgbHex(ink) + "20");
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.content = sky;
+}
+
 function paintCampus(bell, worship){
   let key = "home";
   if(bell && !worship){
@@ -503,6 +568,7 @@ function paintCampus(bell, worship){
   ["--top","--sky","--base"].forEach((name,i) => {
     aside.style.setProperty(name, palette[i]);
   });
+  paintTheme(...palette);
   for(const image of $$("[data-art]",aside)){
     image.hidden = image.dataset.art !== key;
   }
